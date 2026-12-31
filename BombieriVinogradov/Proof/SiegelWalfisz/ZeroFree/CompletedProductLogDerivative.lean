@@ -69,7 +69,7 @@ theorem logDeriv_symmetricCompletedLFunction_eq_three_factors
       hNormalizationDifferentiable
       (hLFunctionDifferentiable.mul hGammaDifferentiable)
   have hInner :=
-    logDeriv_mul s hLFunctionNe hGammaNe
+    logDeriv_fun_mul s hLFunctionNe hGammaNe
       hLFunctionDifferentiable hGammaDifferentiable
   calc
     logDeriv (symmetricCompletedLFunction chi) s =

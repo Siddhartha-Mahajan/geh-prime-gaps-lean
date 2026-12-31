@@ -94,7 +94,7 @@ theorem logDeriv_levelCorrection_eq_sum {N : Nat} [NeZero N]
   change logDeriv
       (fun z : Complex =>
         ∏ p ∈ N.primeFactors, levelCorrectionFactor chi p z) s = _
-  exact logDeriv_prod hFactor (fun p hp =>
+  exact logDeriv_fun_prod hFactor (fun p hp =>
     differentiableAt_levelCorrectionFactor chi
       (Nat.prime_of_mem_primeFactors hp) s)
 

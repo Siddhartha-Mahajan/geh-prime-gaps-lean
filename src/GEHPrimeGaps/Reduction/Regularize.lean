@@ -126,7 +126,7 @@ private lemma exists_delta_l2_translate_le {E : Type*} [NormedAddCommGroup E] [N
       rwa [ENNReal.toReal_ofReal hη_pos.le] at this
     have hsq : ∫ x : E, (f x - g x) ^ 2 = (eLpNorm (f - g) 2 (volume : Measure E)).toReal ^ 2 := by
       rw [eLpNorm_eq_lintegral_rpow_enorm_toReal (by norm_num : (2 : ENNReal) ≠ 0)
-        (by norm_num : (2 : ENNReal) ≠ ⊤)]
+        (by norm_num : (2 : ENNReal) ≠ ⊤) hfg_memLp.aestronglyMeasurable]
       simp only [ENNReal.toReal_ofNat, one_div]
       rw [← ENNReal.toReal_rpow, ← Real.rpow_natCast, ← Real.rpow_mul ENNReal.toReal_nonneg]
       norm_num

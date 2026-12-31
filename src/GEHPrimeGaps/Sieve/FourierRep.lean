@@ -703,7 +703,7 @@ theorem norm_modZeta_le {M : ℕ} {s : ℂ} (hs : 1 < s.re) :
     refine le_of_tendsto_of_tendsto h1 h2 (Filter.Eventually.of_forall fun S => ?_)
     dsimp only
     rw [norm_prod]
-    refine Finset.prod_le_prod (fun _ _ => norm_nonneg _) fun p _ => ?_
+    refine Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun p _ => ?_
     have hp_pos : (0 : ℝ) < (p.1 : ℝ) := by exact_mod_cast p.2.pos
     have hr_lt1 : (p.1 : ℝ) ^ (-s.re) < 1 :=
       Real.rpow_lt_one_of_one_lt_of_neg (by exact_mod_cast p.2.one_lt) (by linarith)
@@ -717,7 +717,7 @@ theorem norm_modZeta_le {M : ℕ} {s : ℂ} (hs : 1 < s.re) :
     refine le_of_tendsto_of_tendsto h1 h2 (Filter.Eventually.of_forall fun S => ?_)
     dsimp only
     rw [norm_prod]
-    refine Finset.prod_le_prod (fun _ _ => norm_nonneg _) fun p _ => ?_
+    refine Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun p _ => ?_
     have hp_pos : (0 : ℝ) < (p.1 : ℝ) := by exact_mod_cast p.2.pos
     have hr_pos : 0 < (p.1 : ℝ) ^ (-s.re) := Real.rpow_pos_of_pos hp_pos _
     have hr_lt1 : (p.1 : ℝ) ^ (-s.re) < 1 :=
@@ -741,11 +741,11 @@ private lemma inv_riemannZeta_le_norm_modZeta {M : ℕ} {s : ℂ} (hs : 1 < s.re
     have hpos_zeta : 0 < (riemannZeta (s.re : ℂ)).re := riemannZeta_real_pos hs
     have h2_inv : Tendsto (fun S : Finset Nat.Primes =>
         (∏ p ∈ S, (1 - (p.1 : ℝ) ^ (-s.re))⁻¹)⁻¹) atTop (𝓝 ((riemannZeta (s.re : ℂ)).re)⁻¹) :=
-      h2.inv₀ hpos_zeta.ne'
+      Filter.Tendsto.inv₀ h2 hpos_zeta.ne'
     refine le_of_tendsto_of_tendsto h2_inv h1 (Filter.Eventually.of_forall fun S => ?_)
     dsimp only
     rw [Finset.prod_inv_distrib, inv_inv, norm_prod]
-    refine Finset.prod_le_prod (fun p _ => ?_) fun p _ => ?_
+    refine Finset.prod_le_prod₀ (fun p _ => ?_) fun p _ => ?_
     · have hr_lt1 : (p.1 : ℝ) ^ (-s.re) < 1 :=
         Real.rpow_lt_one_of_one_lt_of_neg (by exact_mod_cast p.2.one_lt) (by linarith)
       linarith
@@ -771,11 +771,11 @@ private lemma inv_riemannZeta_le_norm_modZeta {M : ℕ} {s : ℂ} (hs : 1 < s.re
     have hpos_zeta : 0 < (riemannZeta (s.re : ℂ)).re := riemannZeta_real_pos hs
     have h2_inv : Tendsto (fun S : Finset Nat.Primes =>
         (∏ p ∈ S, (1 - (p.1 : ℝ) ^ (-s.re))⁻¹)⁻¹) atTop (𝓝 ((riemannZeta (s.re : ℂ)).re)⁻¹) :=
-      h2.inv₀ hpos_zeta.ne'
+      Filter.Tendsto.inv₀ h2 hpos_zeta.ne'
     refine le_of_tendsto_of_tendsto h2_inv h1 (Filter.Eventually.of_forall fun S => ?_)
     dsimp only
     rw [Finset.prod_inv_distrib, inv_inv, norm_prod]
-    refine Finset.prod_le_prod (fun p _ => ?_) fun p _ => ?_
+    refine Finset.prod_le_prod₀ (fun p _ => ?_) fun p _ => ?_
     · have hr_lt1 : (p.1 : ℝ) ^ (-s.re) < 1 :=
         Real.rpow_lt_one_of_one_lt_of_neg (by exact_mod_cast p.2.one_lt) (by linarith)
       linarith

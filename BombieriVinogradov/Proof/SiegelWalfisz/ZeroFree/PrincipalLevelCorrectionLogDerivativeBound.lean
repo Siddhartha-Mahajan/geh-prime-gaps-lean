@@ -30,7 +30,7 @@ theorem logDeriv_principalLevelCorrection_eq_sum
   change logDeriv
       (fun z : Complex =>
         ∏ p ∈ N.primeFactors, principalLevelCorrectionFactor p z) s = _
-  exact logDeriv_prod hFactor (fun p hp =>
+  exact logDeriv_fun_prod hFactor (fun p hp =>
     differentiableAt_principalLevelCorrectionFactor
       (Nat.prime_of_mem_primeFactors hp) s)
 

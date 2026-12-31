@@ -927,7 +927,7 @@ private lemma sum_norm_fiber_summable (useTotient : Bool) {k : ℕ} (M : ℕ)
           rw [hpfT]
       _ = ∏ p ∈ P, (1 + g p) := (Finset.prod_one_add _).symm
       _ ≤ ∏ p ∈ P, Real.exp (g p) :=
-          Finset.prod_le_prod (fun p _ => by
+          Finset.prod_le_prod₀ (fun p _ => by
             have : 0 ≤ g p := Finset.sum_nonneg fun _ _ => norm_nonneg _; linarith)
             (fun p _ => by linarith [Real.add_one_le_exp (g p)])
       _ = Real.exp (∑ p ∈ P, g p) := (Real.exp_sum _ _).symm
@@ -1093,7 +1093,7 @@ theorem norm_localFactor_div_mainFactor_sub_one_le (useTotient : Bool) (k : ℕ)
       _ ≤ ∏ j : Fin k,
             ‖(1 - (p : ℂ) ^ (-(1 + s j))) * (1 - (p : ℂ) ^ (-(1 + s' j))) /
               (1 - (p : ℂ) ^ (-(1 + s j + s' j)))‖ := by
-          refine Finset.prod_le_prod (fun _ _ => by positivity) fun j _ => ?_
+          refine Finset.prod_le_prod₀ (fun _ _ => by positivity) fun j _ => ?_
           rw [norm_div, norm_mul]
           have hpow_half : ∀ z : ℂ, 1 ≤ z.re → ‖(p : ℂ) ^ (-z)‖ ≤ 1 / 2 := fun z hz => by
             rw [norm_nat_cpow_eq p hp.one_le]
@@ -1240,7 +1240,7 @@ theorem norm_localFactor_div_mainFactor_sub_one_le (useTotient : Bool) (k : ℕ)
           have h2 : 1 + 7 / (p : ℝ) ≤ 5 := by
             have := div_le_div_of_nonneg_left (by norm_num : (0 : ℝ) ≤ 7) (by norm_num) hp2
             linarith
-          refine (Finset.prod_le_prod (g := fun _ => (5 : ℝ)) (fun _ _ => norm_nonneg _)
+          refine (Finset.prod_le_prod₀ (g := fun _ => (5 : ℝ)) (fun _ _ => norm_nonneg _)
             fun j _ => ?_).trans_eq (by simp)
           refine (norm_add_le 1 _).trans ?_
           rw [norm_one]; linarith [hb_le j]
@@ -1684,7 +1684,7 @@ theorem lemma_4_1_uniform (useTotient : Bool) {k : ℕ}
   have hker_norm_le : ∀ v : (Fin k → ℝ) × (Fin k → ℝ),
       ‖ker v‖ ≤ ∏ j : Fin k, (1 + |v.1 j|) * (1 + |v.2 j|) := fun v => by
     simp only [ker, norm_prod, norm_div, norm_mul]
-    refine Finset.prod_le_prod (fun _ _ => by positivity) fun j _ => ?_
+    refine Finset.prod_le_prod₀ (fun _ _ => by positivity) fun j _ => ?_
     have hd : (1 : ℝ) ≤ ‖(2 : ℂ) + Complex.I * v.1 j + Complex.I * v.2 j‖ := by
       have := Complex.abs_re_le_norm ((2 : ℂ) + Complex.I * v.1 j + Complex.I * v.2 j)
       simp at this; linarith
@@ -1941,7 +1941,7 @@ theorem lemma_4_1_uniform (useTotient : Bool) {k : ℕ}
     calc ‖R‖ * ∏ j : Fin k, ‖modZeta M (1 + sFun v.1 j + sFun v.2 j) /
             (modZeta M (1 + sFun v.1 j) * modZeta M (1 + sFun v.2 j))‖
         ≤ Real.exp CR * ∏ _j : Fin k, (2 * Real.log x) ^ 3 :=
-          mul_le_mul hR_le (Finset.prod_le_prod (fun _ _ => norm_nonneg _) fun j _ => by
+          mul_le_mul hR_le (Finset.prod_le_prod₀ (fun _ _ => norm_nonneg _) fun j _ => by
             rw [div_eq_mul_inv, mul_inv, norm_mul, norm_mul]
             have hA := (modZeta_log_bound (M := M) hlogx (z := 1 + sFun v.1 j + sFun v.2 j)
               (by simp [sFun]; linarith [show 0 < 1 / Real.log x by positivity])).1
@@ -1984,7 +1984,7 @@ theorem lemma_4_1_uniform (useTotient : Bool) {k : ℕ}
         · simp)
   have hW_le_dom : ∀ v, ‖W_wt v‖ ≤ domMain v := fun v => by
     simp only [W_wt, domMain, norm_prod, norm_mul, ← Finset.prod_mul_distrib]
-    refine Finset.prod_le_prod (fun _ _ => by positivity) fun j _ => ?_
+    refine Finset.prod_le_prod₀ (fun _ _ => by positivity) fun j _ => ?_
     exact mul_le_mul
       (le_mul_of_one_le_left (norm_nonneg _) (le_add_of_nonneg_right (abs_nonneg (v.1 j))))
       (le_mul_of_one_le_left (norm_nonneg _) (le_add_of_nonneg_right (abs_nonneg (v.2 j))))

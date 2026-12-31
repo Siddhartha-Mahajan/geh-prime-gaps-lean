@@ -34,9 +34,7 @@ theorem log_nat_add_two_sq_le_four_mul_endpoint_sq
   have hOneLeLogN : (1 : Real) <= Real.log N :=
     hOneLeLogThree.trans (Real.log_le_log (by norm_num) hThreeLeN)
   have hThreeNat : 3 <= K + 2 := by
-    have h := Nat.add_le_add_right hK 2
-    norm_num at h
-    exact h
+    omega
   have hThreeCast : (3 : Real) <= ((K + 2 : Nat) : Real) :=
     (Nat.cast_le).2 hThreeNat
   have hThreeLeKAddTwo : (3 : Real) <= (K : Real) + 2 := by

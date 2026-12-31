@@ -724,7 +724,7 @@ theorem lintegral_orderedSimplex_eq_fullSimplex {a : ℝ} (_ha : 0 < a) (n : ℕ
     · intro σ _
       refine (hg_meas.comp (continuous_simplexExtend a n).measurable).mul
         (hw_meas.comp ?_)
-      exact measurable_pi_lambda _ fun j =>
+      exact Measurable.of_eval fun j =>
         (measurable_pi_apply (σ j)).comp (continuous_simplexExtend a n).measurable
   -- Step 2: Change of variables `y = permMap a n σ x` for each `σ`.
   have h2 : ∀ σ : Equiv.Perm (Fin (n + 1)),

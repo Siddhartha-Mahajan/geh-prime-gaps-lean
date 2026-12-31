@@ -240,7 +240,7 @@ private lemma gridCubeMass_le {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) {N m : �
   unfold gridCubeMass
   calc ∏ i : Fin m, Real.log (gridPt ε N ((α i).val + 1) / gridPt ε N (α i).val)
       ≤ ∏ _i : Fin m, (1 - ε) / (ε * (N : ℝ)) := by
-        refine Finset.prod_le_prod (fun i _ => ?_) (fun i _ => ?_)
+        refine Finset.prod_le_prod₀ (fun i _ => ?_) (fun i _ => ?_)
         · exact Real.log_nonneg ((one_le_div (gridPt_pos hε hε1 N (α i).val)).mpr
             (gridPt_mono hε1 (Nat.le_succ _)))
         · have hlo := gridPt_pos hε hε1 N (α i).val
@@ -900,7 +900,7 @@ theorem tendsto_prime_simplex_inv_sum {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) 
           calc (∏ i : Fin m, (q i : ℝ)) * (q ⟨m - 1, by omega⟩ : ℝ)
               ≤ (∏ i : Fin m, x ^ gridPt ε N ((α i).val + 1)) *
                   x ^ gridPt ε N ((α ⟨m - 1, by omega⟩).val + 1) :=
-                mul_le_mul (Finset.prod_le_prod (fun i _ => Nat.cast_nonneg _) fun i _ => h1 i)
+                mul_le_mul (Finset.prod_le_prod₀ (fun i _ => Nat.cast_nonneg _) fun i _ => h1 i)
                   (h1 _) (Nat.cast_nonneg _)
                   (Finset.prod_nonneg fun i _ => Real.rpow_nonneg hxpos.le _)
             _ = x ^ ((∑ i : Fin m, gridPt ε N ((α i).val + 1)) +
@@ -1690,7 +1690,7 @@ theorem tendsto_prime_orderedSimplex_sum {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 
             (by exact_mod_cast hq_lt)
         have hlast_le : (p_last : ℝ) ≤ 2 * x := by
           have hP1 : (1 : ℝ) ≤ ∏ i : Fin r, (q i : ℝ) :=
-            Finset.one_le_prod fun i _ => by exact_mod_cast (hP_eps_mem _ (Fintype.mem_piFinset.mp hq_all i)).1.one_le
+            Finset.one_le_prod₀ fun i _ => by exact_mod_cast (hP_eps_mem _ (Fintype.mem_piFinset.mp hq_all i)).1.one_le
           nlinarith
         let p : Fin (r + 1) → ℕ := Fin.snoc q p_last
         refine ⟨p, Finset.mem_filter.mpr ⟨Fintype.mem_piFinset.mpr fun j => ?_, ?_, ?_, ?_⟩, ?_⟩

@@ -156,7 +156,7 @@ theorem divisor_bound_rpow (ε : ℝ) (hε : 0 < ε) :
   rw [hτ, hn_rpow]
   have hle_prod : ∏ p ∈ n.primeFactors, ((n.factorization p + 1 : ℕ) : ℝ) ≤
       ∏ p ∈ n.primeFactors, (if p < P then M else 1) * ((p : ℝ) ^ ε) ^ (n.factorization p) := by
-    refine prod_le_prod (fun p _ => Nat.cast_nonneg _) fun p hp => ?_
+    refine prod_le_prod₀ (fun p _ => Nat.cast_nonneg _) fun p hp => ?_
     have hp2 : 2 ≤ p := (Nat.prime_of_mem_primeFactors hp).two_le
     split_ifs with hlt
     · simpa [Nat.cast_add, Nat.cast_one] using hsmall p (n.factorization p) hp2
@@ -452,7 +452,7 @@ theorem nat_div_totient_le {n : ℕ} (hn : 1 ≤ n) :
         ≤ ∏ k ∈ Icc 2 n, (k : ℝ) ^ 2 / ((k : ℝ) ^ 2 - 1) := by
           rw [← Finset.prod_sdiff hsub]
           have hrest : (1 : ℝ) ≤ ∏ k ∈ Icc 2 n \ n.primeFactors, (k : ℝ) ^ 2 / ((k : ℝ) ^ 2 - 1) :=
-            Finset.one_le_prod fun k hk => hge1 k (mem_sdiff.mp hk).1
+            Finset.one_le_prod₀ fun k hk => hge1 k (mem_sdiff.mp hk).1
           have hbase : 0 ≤ ∏ p ∈ n.primeFactors, (p : ℝ) ^ 2 / ((p : ℝ) ^ 2 - 1) :=
             prod_nonneg fun p hp => by linarith [hge1 p (hsub hp)]
           exact le_mul_of_one_le_left hbase hrest

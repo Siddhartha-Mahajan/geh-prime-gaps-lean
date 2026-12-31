@@ -50,7 +50,7 @@ lemma gW_nonneg {σ x : ℝ} (hσ : 0 ≤ σ) (hx : 1 < x) (m : ℕ) : 0 ≤ gW 
   prod_nonneg fun _ hp => min_logBase_nonneg hσ hx (Nat.prime_of_mem_primeFactors hp).one_le
 
 lemma gW_le_one {σ x : ℝ} (hσ : 0 ≤ σ) (hx : 1 < x) (m : ℕ) : gW σ x m ≤ 1 :=
-  prod_le_one (fun _ hp => min_logBase_nonneg hσ hx (Nat.prime_of_mem_primeFactors hp).one_le)
+  prod_le_one₀ (fun _ hp => min_logBase_nonneg hσ hx (Nat.prime_of_mem_primeFactors hp).one_le)
     fun _ _ => min_le_right _ _
 
 lemma gW_le_of_dvd {σ x : ℝ} (hσ : 0 ≤ σ) (hx : 1 < x) {d m : ℕ} (h : d ∣ m) (hm : m ≠ 0) :
@@ -58,7 +58,7 @@ lemma gW_le_of_dvd {σ x : ℝ} (hσ : 0 ≤ σ) (hx : 1 < x) {d m : ℕ} (h : d
   unfold gW
   rw [← prod_sdiff (Nat.primeFactors_mono h hm)]
   refine mul_le_of_le_one_left (gW_nonneg hσ hx d) ?_
-  exact prod_le_one
+  exact prod_le_one₀
     (fun p hp => min_logBase_nonneg hσ hx
       (Nat.prime_of_mem_primeFactors (mem_sdiff.mp hp).1).one_le)
     fun _ _ => min_le_right _ _
@@ -191,7 +191,7 @@ lemma abs_smoothWeight_le_integral {F : ℝ → ℝ} (hF : ContDiff ℝ ∞ F) (
   refine mul_le_mul_of_nonneg_right ?_ (norm_nonneg _)
   unfold gW
   rw [← prod_const, ← prod_mul_distrib]
-  refine prod_le_prod (fun _ _ => norm_nonneg _) fun p hp => ?_
+  refine prod_le_prod₀ (fun _ _ => norm_nonneg _) fun p hp => ?_
   exact norm_one_sub_cexp_le (logBase_nonneg hx (Nat.prime_of_mem_primeFactors hp).one_le)
 
 /-- A product `λ_F λ_G` is bounded by an average of the weights `gW`, with a density `φ` which has
@@ -672,7 +672,7 @@ lemma sum_rk_le {C σ x : ℝ} (hC : 0 ≤ C) (hσ : 1 ≤ σ) (hx : 1 < x) {W :
     exact sum_le_hasSum _ (fun _ _ => rk_nonneg hC hσ0 hx _ _) heuler
   have h2 : ∏ p ∈ (X + 1).primesBelow, ∑' n : ℕ, rk C σ x W (p ^ n) ≤
       ∏ p ∈ (X + 1).primesBelow, Real.exp (2 * C * (min (σ * logBase x p) 1 / p)) := by
-    refine prod_le_prod (fun p _ => tsum_nonneg fun _ => rk_nonneg hC hσ0 hx _ _) fun p hp => ?_
+    refine prod_le_prod₀ (fun p _ => tsum_nonneg fun _ => rk_nonneg hC hσ0 hx _ _) fun p hp => ?_
     have hpr := Nat.prime_of_mem_primesBelow hp
     rw [(summable_rk_prime_pow hC hσ0 hx hW hpr).tsum_eq_zero_add, pow_zero, rk_one]
     have h3 := tsum_rk_prime_pow_succ_le hC hσ0 hx hW hpr
@@ -1203,7 +1203,7 @@ lemma card_sifted_le (b : ℝ → ℕ) (h D : Fin 3 → ℕ) {x R : ℝ} {H : �
       rw [hA]
       simp only
       rw [abs_prod]
-      refine prod_le_one (fun _ _ => abs_nonneg _) fun j _ => ?_
+      refine prod_le_one₀ (fun _ _ => abs_nonneg _) fun j _ => ?_
       rw [abs_mul]
       exact mul_le_one₀ (abs_sc_le hGb R _) (abs_nonneg _) (abs_sc_le hGb R _)
     have hcard : (tuples R Q).card ≤ ⌊R⌋₊ ^ 6 := by
@@ -1380,7 +1380,7 @@ lemma exists_card_rough_le (h : Fin 3 → ℕ) (hh : Pairwise (fun i j => h i �
   have hW0 : (0 : ℝ) < W := by exact_mod_cast hWpos
   have hδle : (δ : ℝ) ≤ x ^ (1 / 10 : ℝ) := by
     rw [← hδR]
-    refine (prod_le_prod (fun _ _ => Nat.cast_nonneg _) fun j _ => hDle j).trans (le_of_eq ?_)
+    refine (prod_le_prod₀ (fun _ _ => Nat.cast_nonneg _) fun j _ => hDle j).trans (le_of_eq ?_)
     rw [prod_const, card_univ, Fintype.card_fin, ← Real.rpow_natCast, ← Real.rpow_mul hx0.le]
     norm_num
   have hWδ : (W : ℝ) * δ ≤ x ^ (1 / 5 : ℝ) := by
@@ -1668,7 +1668,7 @@ lemma weight_le {σ x : ℝ} (hσ : 0 ≤ σ) (hx : 1 < x) {d m' : ℕ} (hm0 : d
       exact h5.trans hm
     have h6 : (x ^ (1 / 30 : ℝ)) ^ w ≤ (∏ p ∈ m'.primeFactors, (p : ℝ)) ^ (k + 1) := by
       rw [← prod_pow, hw, ← prod_const]
-      refine prod_le_prod (fun _ _ => Real.rpow_nonneg hx0.le _) fun p hp => ?_
+      refine prod_le_prod₀ (fun _ _ => Real.rpow_nonneg hx0.le _) fun p hp => ?_
       exact (hrough p (Nat.prime_of_mem_primeFactors hp) (Nat.dvd_of_mem_primeFactors hp)).le
     have h7 : (x ^ (1 / 30 : ℝ)) ^ w ≤ (x ^ 2) ^ (k + 1) :=
       h6.trans (pow_le_pow_left₀ (prod_nonneg fun _ _ => Nat.cast_nonneg _) hprod _)
@@ -1820,7 +1820,7 @@ lemma exists_main_bound (h : Fin 3 → ℕ) (hh : Pairwise (fun i j => h i ≠ h
       rw [hquot j] at hpd
       exact hlarge j p hp hpd
     have hle : ∏ j, (4 ^ (n + h j).primeFactors.card * gW (σ j) x (n + h j)) ≤ w D := by
-      refine prod_le_prod
+      refine prod_le_prod₀
         (fun j _ => mul_nonneg (by positivity) (gW_nonneg (hσ0 j) hx1 _)) fun j _ => ?_
       have hm0' : D j * m' j ≠ 0 := by
         rw [← hsplit j]
@@ -1999,7 +1999,7 @@ theorem almostPrimality : AlmostPrimality := by
       have : 0 < ⌈x⌉₊ := Nat.ceil_pos.mpr (by linarith)
       omega
     rw [integral_fintype_prod_volume_eq_prod (fun j => u n j)]
-    refine prod_le_prod (fun _ _ => abs_nonneg _) fun j _ => ?_
+    refine prod_le_prod₀ (fun _ _ => abs_nonneg _) fun j _ => ?_
     have := hφbound j x hx1 (n + h j) (by omega)
     refine this.trans (le_of_eq ?_)
     rw [hu]

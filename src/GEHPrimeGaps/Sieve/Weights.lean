@@ -126,7 +126,7 @@ theorem abs_smoothWeight_le {F : ℝ → ℝ} {M : ℝ} (hF : ∀ t : ℝ, |F t|
     _ = M * (n.divisors.card : ℝ) := by
         rw [sum_const, nsmul_eq_mul, mul_comm]
 
-/-- Support truncation: if `1 < x`, `0 ≤ S`, and `F t = 0` for all `t > S`, then the
+/-- Support truncation: if `1 < x` and `F t = 0` for all `t > S`, then the
 divisor sum in `smoothWeight F x n` may be restricted to divisors `d ≤ x ^ S`. -/
 theorem smoothWeight_eq_sum_le {F : ℝ → ℝ} {x S : ℝ}
     (hx : 1 < x) (hF : ∀ t : ℝ, S < t → F t = 0) (n : ℕ) :

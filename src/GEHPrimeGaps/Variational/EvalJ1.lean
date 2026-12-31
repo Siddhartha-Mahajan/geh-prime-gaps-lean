@@ -7,10 +7,10 @@ module
 public import GEHPrimeGaps.Variational.EvalJz
 
 /-!
-# Exact evaluations of the 8 double integrals `J1, …, J8`
+# Exact evaluations of the first 4 double integrals `J1, …, J4`
 
 Computes each marginal polynomial `m_k(x, y)` and evaluates the exact rational value of
-`∫ x, ∫ y, m_k(x, y)²` for `k = 1, …, 8`.
+`∫ x, ∫ y, m_k(x, y)²` for `k = 1, …, 4` (`J5`–`J8` are in `EvalJ2.lean`).
 -/
 
 @[expose] public section

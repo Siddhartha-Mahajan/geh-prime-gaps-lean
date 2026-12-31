@@ -11,10 +11,11 @@ public import Mathlib.NumberTheory.PrimeCounting
 # The Bombieri–Vinogradov theorem, as a proposition
 
 `BombieriVinogradovStatement` is the level-of-distribution form of the Bombieri–Vinogradov
-theorem, written exactly as the statement `BombieriVinogradov` proved in the Lean development
-`kimihiro64/bombieri-vinogradov` (and as the hypothesis of `AxiomMath/PrimeGapsLib`), with the
-prime-counting functions written out. It is a theorem; it is carried here as a hypothesis so that
-this project does not have to depend on that development until the end.
+theorem, written as in `kimihiro64/bombieri-vinogradov` (and `AxiomMath/PrimeGapsLib`), with the
+prime-counting functions written out. It is used only by the alternative derivation
+`SiegelWalfiszProof.siegelWalfiszTheta_of_BV` and is not imported by the final proof in
+`AsymptoticsProof.lean` or `Solution.lean` (which discharge `SiegelWalfiszTheta` unconditionally
+from character-form Siegel–Walfisz via `Interfaces4.lean` and `SiegelWalfiszFromCharacters.lean`).
 -/
 
 @[expose] public section

@@ -16,8 +16,12 @@ public import Mathlib.Analysis.Complex.ExponentialBounds
 `siegelWalfiszTheta_of_BV` deduces `SiegelWalfiszTheta` from `BombieriVinogradovStatement`.
 
 One term of the Bombieri–Vinogradov sum gives a bound for a single modulus `q ≤ t^(2/5)`.
-Discrete summation by parts turns it into a bound for `θ`, with the trivial bound for the
-`t < q^(5/2)`. Moduli `q > y^(2/5)` are treated by trivial bounds.
+Discrete summation by parts turns it into a bound for `θ`, with the trivial bound for
+`n ≤ ⌊max (q ^ (5 / 2)) 2⌋₊`. Moduli `q > y^(2/5)` are treated by trivial bounds.
+
+Note: `siegelWalfiszTheta_of_BV` is not used by `AsymptoticsProof.lean` or `Solution.lean`
+(which prove `SiegelWalfiszTheta` unconditionally from character-form Siegel–Walfisz in
+`SiegelWalfiszFromCharacters.lean`, importing only elementary helpers from this file).
 -/
 
 @[expose] public section

@@ -28,12 +28,14 @@ bound `ν(n) = x(n)² ≥ x₁(n) (2 x(n) - x₁(n))`).
 
 This completely eliminates any derivative blowup at the `J₁` boundary
 `{u + v = (3/4) * (ϑ/2)}`:
-- `(c, f, S)` approximates the 3D antiderivative `f₃` of `F₃` (from `Regularize.lean`) in `C³`
-  using a fixed smooth partition of unity `Φ` and Landau polynomial kernel convolution
-  `P_n = f₃ * K_n^⊗3`, where `Φ * f₃ = f₃` gives `f₄ - f₃ = Φ * (P_n - f₃) → 0` in `C³`.
+- `(c, f, S)` approximates the `leftCutoff`-modulated 3D antiderivative `H_lc` of `F₃` (from
+  `Regularize.lean`) uniformly across all 8 mixed partials indexed by `Bool × Bool × Bool`
+  (order `≤ 1` in each coordinate) using a fixed smooth partition of unity `Φ` and 3D Landau
+  polynomial kernel convolution `conv3D n_f H_lc`, so the mixed derivative `F₄` approximates
+  `-F₃` uniformly and the boundary marginals match `M(F₃)`.
 - `(d, g, Sg)` approximates the smoothly truncated marginal `χ(u + v) * M(F₃)(u, v)` uniformly
   using a fixed 2D smooth partition of unity `Ψ` and 2D Landau polynomial kernel convolution,
-  integrating each 1D factor from `1` to `t`.
+  integrating each 1D factor from `1` to `t` and multiplying by `leftCutoff t`.
 -/
 
 @[expose] public section

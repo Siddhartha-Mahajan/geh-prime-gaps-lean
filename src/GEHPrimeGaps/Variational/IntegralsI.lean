@@ -13,8 +13,9 @@ public import GEHPrimeGaps.Variational.MeasureHelpers
 
 Partitions the open fundamental sector `R_xyz = {0 < y < x < z, x + y + z < 3/2}` into the ten
 disjoint polytopes `A, B, C, D, E, S, T, U, G, H` (with `F = 0` on `D`), converts each piece to
-its iterated `intervalIntegral` using `MeasureHelpers`, and sums the exact rational values from
-`EvalI1` and `EvalI2` to obtain `funcI F_witness = 62082439864241 / 507343011840`.
+its iterated `intervalIntegral` using `MeasureHelpers`, sums the exact rational values from
+`EvalI1` and `EvalI2` to evaluate `∫ p in R_xyz, (F_witness p) ^ 2`, and multiplies by `6` via
+`funcI_eq_six_R_xyz` to obtain `funcI F_witness = 62082439864241 / 507343011840`.
 -/
 
 @[expose] public section

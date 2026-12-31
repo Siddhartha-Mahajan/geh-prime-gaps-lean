@@ -17,8 +17,7 @@ Proves Polymath8b Lemma 4.1 (eq. (36)) for both `[d_j, d_j']` (`useTotient = fal
 `φ([d_j, d_j'])` (`useTotient = true`) denominators, uniformly in all `N : ℕ` satisfying
 `1 ≤ N`, `N.Coprime (sieveParamW x)`, and `Real.log N ≤ C * (Real.log x) ^ K`.
 
-Main results:
-* `lemma41Sum`: the pairwise-coprime Möbius sieve sum from eq. (36).
+Main results (using `lemma41Sum` from `Sieve/Lemma41Defs.lean`):
 * `lemma_4_1_uniform`: uniform asymptotic in `N` with `1 ≤ N`, `N.Coprime (W x)`,
   `Real.log N ≤ C * (Real.log x) ^ K`.
 * `lemma_4_1`: `Tendsto` corollary for any sequence `N : ℝ → ℕ` with polynomial-in-`log x`

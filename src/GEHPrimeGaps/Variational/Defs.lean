@@ -12,10 +12,11 @@ public import Mathlib.MeasureTheory.Function.LpSpace.Basic
 /-!
 # Variational definitions on the enlarged 3-simplex `(3/2) · 𝓡₃`
 
-Defines the enlarged 3-simplex `enlargedSimplex3 = {(x, y, z) ≥ 0 : x + y + z ≤ 3/2}`,
-the `L²` norm functional `I3`, the restricted marginal functional `J3` (at `ε = 1/4`,
-integration domain `x + y ≤ 3/4`), and the vanishing-marginal condition (Polymath8b,
-Theorem 3.14 eq. (35) & §7.4 eqs. (129)–(131)) for `S₃`-symmetric functions `F : ℝ × ℝ × ℝ → ℝ`.
+Defines the enlarged 3-simplex `simplex3 = {(x, y, z) ≥ 0 : x + y + z ≤ 3/2}`,
+the `L²` norm functional `funcI`, the restricted marginal functional `funcJ` (at `ε = 1/4`,
+integration domain `x + y ≤ 3/4`), and the vanishing-marginal condition `VanishingMarginalZ`
+(Polymath8b, Theorem 3.14 eq. (35) & §7.4 eqs. (129)–(131)) for `S₃`-symmetric functions
+`F : ℝ × ℝ × ℝ → ℝ`.
 -/
 
 @[expose] public section

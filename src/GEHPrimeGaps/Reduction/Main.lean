@@ -10,17 +10,17 @@ public import GEHPrimeGaps.Variational.Certificate
 /-!
 # The main theorems, from the analytic inputs
 
-`AnalyticInputs` lists what the proof of `GEH ⟹ H₁ ≤ 6` needs beyond what is proved in this
-library so far:
+`AnalyticInputs` packages the three analytic statements that the reduction from `GEH` to
+`H₁ ≤ 6` uses (all three are discharged in `Reduction/Final.lean`):
 
 * `tensor`: a smooth tensor system at every level `ϑ` allowed by the variational witness
   (Polymath8b §5.4; the statement of `exists_smoothTensorSystem` for `polymath8bWitness`);
 * `nonPrime`: Polymath8b Theorem 3.6 (ii) for `k = 3` under `GEH`;
 * `prime`: Polymath8b Theorem 3.5 for `k = 3` under `GEH` (through `EH`, Proposition 2.7).
 
-Everything else is proved: the variational witness (Theorem 3.15), the passage from the two
-asymptotics to `DHL[3, 2]` (Theorem 3.14 with Lemma 3.4), and the passage from `DHL[3, 2]` to
-gaps of size at most `6`.
+This module combines `AnalyticInputs` with the variational witness (Theorem 3.15), the passage
+from the two asymptotics to `DHL[3, 2]` (Theorem 3.14 with Lemma 3.4), and the passage from
+`DHL[3, 2]` to gaps of size at most `6`.
 
 ## Main results
 

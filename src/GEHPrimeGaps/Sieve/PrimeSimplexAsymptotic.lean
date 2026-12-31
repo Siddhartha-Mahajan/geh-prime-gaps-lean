@@ -16,16 +16,12 @@ public import Mathlib.MeasureTheory.Integral.Pi
 /-!
 # Prime ordered-simplex asymptotics (Polymath8b §4.5 Step 5)
 
-Deduces from `PrimeNumberTheoremAnd.MediumPNT`:
-1. `tendsto_theta_div_self`: `θ(x) / x → 1` as `x → ∞`.
-2. `sum_primes_Ioc_log_mul_eq`: exact 1D partial summation for `∑_{a < p ≤ b} f(p) log p`.
-3. `tendsto_prime_dyadic_count`: `(log y / y) * #{p prime : y < p ≤ 2y} → 1`.
-4. `tendsto_sum_inv_prime_rpow`: `∑_{x^a < p ≤ x^b} 1 / p → log (b / a)` for `0 < a ≤ b`.
-5. `tendsto_prime_orderedSimplex_sum`: for fixed `r ≥ 1`, `0 < ε < 1`, and continuous
-   `f : (Fin r → ℝ) → ℝ`,
-   `(log x / x) * ∑_{x^ε < p_1 < ... < p_r, x ≤ ∏ p_i ≤ 2x} f(log_x p_1, ..., log_x p_r)`
-   converges as `x → ∞` to the ordered-simplex integral
-   `∫_{y ∈ orderedSimplex 1 (r - 1), ε ≤ simplexExtend 1 y 0} f(simplexExtend 1 y) / ∏ t_i`.
+Using the prime-number and Mertens bounds from `Sieve/PrimePNTBounds.lean`, proves
+`tendsto_prime_orderedSimplex_sum`: for fixed `m : ℕ` (with `r = m + 1` primes), `0 < ε < 1`,
+and continuous `f : (Fin (m + 1) → ℝ) → ℝ`,
+`(log x / x) * ∑_{x^ε < p_0 < ... < p_m, x ≤ ∏ p_i ≤ 2x} f(log_x p_0, ..., log_x p_m)`
+converges as `x → ∞` to the ordered-simplex integral
+`∫_{y ∈ orderedSimplex 1 m, ε ≤ simplexExtend 1 y 0} f(simplexExtend 1 y) / ∏ t_i`.
 -/
 
 @[expose] public section
@@ -35,7 +31,7 @@ open scoped Chebyshev ENNReal
 
 namespace GEHPrimeGaps.Sieve
 
-/-! ### 2. Grid-cube Riemann sum for prime reciprocals -/
+/-! ### 1. Grid-cube Riemann sum for prime reciprocals -/
 
 /-- Prime tuples `x^ε < p_0 < ... < p_{r-1}` with `x ≤ ∏ p_i ≤ 2x`. -/
 noncomputable def primeOrderedTuples (x ε : ℝ) (r : ℕ) : Finset (Fin r → ℕ) :=

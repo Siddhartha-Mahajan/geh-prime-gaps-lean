@@ -39,20 +39,62 @@ sources:
       Research in the Mathematical Sciences 1:12 (2014). Formalizes Theorem 1.4 (xii) and
       Theorem 3.2 (xii) under the generalized Elliott–Halberstam conjecture. The other parts of
       Theorems 1.4 and 3.2 are not formalized here.
+  - title: "Primes in arithmetic progressions to large moduli"
+    authors:
+      - "Enrico Bombieri"
+      - "John B. Friedlander"
+      - "Henryk Iwaniec"
+    id: "https://doi.org/10.1007/BF02399204"
+    type: "article"
+    location: "Conjecture 1"
+    relationship: "background"
+    note: >-
+      Acta Mathematica 156 (1986), 203–251. Original source of the generalized
+      Elliott–Halberstam conjecture (cited as [7, Conjecture 1] in Polymath8b §2, where Claim 2.6
+      adopts the uniform-in-a and pointwise-divisor-bound formulation used here).
+  - title: "A conjecture in prime number theory"
+    authors:
+      - "Peter D. T. A. Elliott"
+      - "Heini Halberstam"
+    type: "article"
+    relationship: "background"
+    note: >-
+      Symposia Mathematica, Vol. IV (INDAM, Rome, 1968/69), 59–72. Source of the ordinary
+      Elliott–Halberstam conjecture (deduced from GEH in Proposition 2.7).
+  - title: "Small gaps between primes"
+    authors:
+      - "James Maynard"
+    id: "https://doi.org/10.4007/annals.2015.181.1.7"
+    type: "article"
+    location: "Theorem 1.4"
+    relationship: "background"
+    note: >-
+      Annals of Mathematics 181 (2015), 383–413. Introduces the multidimensional sieve
+      generalized by Polymath8b to the enlarged simplex and establishes liminf (p_{n+1} - p_n) <= 12
+      under Elliott–Halberstam.
 related_formalizations:
   - id: "https://github.com/kimihiro64/bombieri-vinogradov/tree/7a1748306e026825ed6a5555516cc2f28989b2ac"
     relationship: "builds-on"
     note: >-
-      The part of this formalization needed for the Siegel–Walfisz theorem for Dirichlet
-      characters is copied into `BombieriVinogradov/` (Apache-2.0), with the changes listed in
-      `VENDORED.md`. Three files of `kimihiro64/Robin1984` and two of
-      `kimihiro64/PrimeNumberTheoremAnd` that it imports are copied into `Robin1984/`.
+      The transitive import closure of `BombieriVinogradov.Assembly.SiegelWalfisz.Main` (643
+      files, Apache-2.0) is copied into `BombieriVinogradov/` to supply the unconditional
+      character-form Siegel–Walfisz theorem, with the changes listed in `VENDORED.md`.
+  - id: "https://github.com/kimihiro64/Robin1984/tree/bfa72aec0c25c8ee29cefe4449d778ff30412bee"
+    relationship: "builds-on"
+    note: >-
+      Three files (`Robin1984/NicolasLandau/`, Apache-2.0) imported by the copied
+      Siegel–Walfisz proof; see `VENDORED.md`.
+  - id: "https://github.com/kimihiro64/PrimeNumberTheoremAnd/tree/0f15a38c619298b5cd786d39a84dd4bb8997324c"
+    relationship: "builds-on"
+    note: >-
+      Two files (`RiemannXiDivisorZeros.lean` and `ShiftZeroBound.lean`, Apache-2.0) copied into
+      `Robin1984/Vendor/` for the Siegel–Walfisz proof; see `VENDORED.md`.
   - id: "https://github.com/AxiomMath/PrimeNumberTheoremAnd/tree/d71f7b41560c1487cc6b9fbbe6914b55fd8aac13"
     relationship: "builds-on"
     note: >-
-      The 82 modules that the Siegel–Walfisz proof imports are copied into
-      `PrimeNumberTheoremAnd/` (Apache-2.0), without their blueprint annotations and with the
-      proof repairs listed in `VENDORED.md`.
+      The 82 modules that the Siegel–Walfisz proof and `PrimePNTBounds.lean` import are copied
+      into `PrimeNumberTheoremAnd/` (Apache-2.0), without their blueprint annotations and with
+      the proof repairs listed in `VENDORED.md`.
 status:
   scope: >-
     Proves, with the generalized Elliott–Halberstam conjecture as hypothesis, that admissible
@@ -108,8 +150,10 @@ automation:
         - "Gemini"
       notes: >-
         Directed by Siddhartha Mahajan. Wrote the first version: the statements in
-        `Challenge.lean`, the variational certificate (Theorem 3.15), the combinatorial lemmas,
-        and drafts of the analytic files, several of which did not yet compile.
+        `Challenge.lean`, the variational certificate (Theorem 3.15), the arithmetic/combinatorial
+        modules (`Admissible`, `ManyPrimes`, `DivisorBounds`, `Sieve/Weights`), the Lemma 4.4 and
+        Hilbert-space variance identity (`HilbertSimplex`, `HilbertId`), and initial drafts of
+        remaining analytic files, several of which did not yet compile.
     - method: "agent"
       framework: "Claude Code"
       models:

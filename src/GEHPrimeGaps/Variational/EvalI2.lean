@@ -7,10 +7,11 @@ module
 public import GEHPrimeGaps.Variational.Polytopes
 
 /-!
-# Exact evaluations of the 15 iterated integrals for `funcI`
+# Exact evaluations of the remaining 6 iterated integrals for `funcI`
 
-Computes each of `IA, IB1, IB2, IC1, IC2, IC3, IE, IS1, IS2, IT1, IT2, IU, IG, IH1, IH2`
-using exact polynomial antiderivatives via `integral_poly3`, `integral_poly6`, and `integral_poly9`.
+Computes `IT1, IT2, IU, IG, IH1, IH2` (the first nine, `IA` through `IS2`, are in `EvalI1.lean`)
+using exact polynomial antiderivatives via `integral_poly3`, `integral_poly6`, and
+`integral_poly9`.
 -/
 
 @[expose] public section

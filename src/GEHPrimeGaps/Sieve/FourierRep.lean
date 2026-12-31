@@ -27,7 +27,7 @@ Provides the analytic ingredients for Polymath8b §4.0 Lemma 4.1:
 2. The modified Riemann zeta function `modZeta M s = ζ(s) ∏_{p ∣ M} (1 - p^{-s})`, with:
    * Euler product `HasProd` for `1 < s.re` and `M ≠ 0`,
    * crude bounds `‖modZeta M s‖, ‖modZeta M s‖⁻¹ ≤ (riemannZeta s.re).re ≤ 1 + 1 / (s.re - 1)`,
-   * uniform simple-pole asymptotic for `ζ(1 + (a + iξ) / log x)` on `|ξ| ≤ √(log x)`,
+   * uniform simple-pole asymptotic for `ζ(1 + (a + iξ) / log x)` on `|ξ| ≤ 2 * √(log x)`,
    * uniform finite-factor asymptotic for `∏_{p ∣ M} (1 - p^{-(1 + (a + iξ) / log x)})` whenever
      `log M ≤ C * (log x) ^ K` and `|ξ| ≤ 2 * √(log x)`.
 -/

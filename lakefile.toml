@@ -1,6 +1,6 @@
 name = "GEHPrimeGaps"
 version = "0.1.0"
-defaultTargets = ["BombieriVinogradov", "Robin1984", "GEHPrimeGaps", "Challenge", "Solution"]
+defaultTargets = ["PrimeNumberTheoremAnd", "BombieriVinogradov", "Robin1984", "GEHPrimeGaps", "Challenge", "Solution"]
 
 [leanOptions]
 pp.unicode.fun = true
@@ -16,10 +16,11 @@ name = "mathlib"
 scope = "leanprover-community"
 rev = "065356127b1dc0016f66b7283ce0ce2c4055aa55"
 
-[[require]]
+# Vendored from AxiomMath/PrimeNumberTheoremAnd (Apache-2.0): the 82 modules that the
+# Siegel-Walfisz proof imports; see VENDORED.md.
+[[lean_lib]]
 name = "PrimeNumberTheoremAnd"
-git = "https://github.com/AxiomMath/PrimeNumberTheoremAnd.git"
-rev = "d71f7b41560c1487cc6b9fbbe6914b55fd8aac13"
+globs = ["PrimeNumberTheoremAnd.+"]
 
 [[lean_lib]]
 name = "GEHPrimeGaps"

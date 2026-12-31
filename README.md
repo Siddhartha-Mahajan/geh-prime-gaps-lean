@@ -56,16 +56,18 @@ Definition 2.1 and Claim 2.6 directly into Mathlib-only Lean 4:
   `A' ≥ 1` uniformly in `q, r ≥ 1` and `(a, q) = 1` (eq. (7)). The conclusion is
   `∑_{1 ≤ q ≤ ⌊x^ϑ⌋₊} sup_{a ∈ (ZMod q)ˣ} |Δ(α x * β x; a(q))| ≤ C * x * (log x)^(-A)` (eq. (8)).
 - `GeneralizedElliottHalberstam`: `∀ ϑ, 0 < ϑ → ϑ < 1 → GEHAt ϑ`. Because `ε > 0` and
-  `0 < ϑ < 1` are universally quantified, the strict bounds `x ^ ε ≤ N, M ≤ x ^ (1 - ε)` and
+  `0 < ϑ < 1` are universally quantified, the exact bounds `x ^ ε ≤ N, M ≤ x ^ (1 - ε)` and
   `q ≤ ⌊x ^ ϑ⌋₊` are equivalent to Polymath8b's `≪̃` (`x^{o(1)}`) scale and modulus bounds
-  (by shrinking `ε` and slightly increasing `ϑ`).
+  (by shrinking `ε` and slightly increasing `ϑ`). This equivalence is an informal remark; it
+  is not proved in Lean.
 - `IsAdmissibleTuple H`: for every prime `p`, `(H.image (· % p)).card < p`.
 
 ## Proof outline
 
 The proof follows Polymath8b's `k = 3`, `ε = 1 / 4` chain for `DHL[3, 2]`, organized internally
-around named intermediate propositions in `src/GEHPrimeGaps/Sieve/Interfaces*.lean` and
-`src/GEHPrimeGaps/Reduction/Main.lean`:
+around named intermediate propositions in `src/GEHPrimeGaps/Sieve/Interfaces*.lean`,
+`Sieve/Asymptotics.lean` (`PrimeAsymptotic`, `NonPrimeAsymptotic`),
+`Reduction/TensorSystem.lean` (`SmoothTensorSystem`) and `Reduction/Main.lean`:
 
 1. **Variational witness — Theorem 3.15 (`src/GEHPrimeGaps/Variational/`):** Defines the
    enlarged 3-simplex `simplex3 = {(x, y, z) ≥ 0 : x + y + z ≤ 3/2}` and Polymath8b's
@@ -87,19 +89,27 @@ around named intermediate propositions in `src/GEHPrimeGaps/Sieve/Interfaces*.le
    similarly approximates a smoothly truncated marginal `χ(u + v) M(F₃)(u, v)` to implement the
    pointwise lower bound `x(n)² ≥ x₁(n) (2 x(n) - x₁(n))` with no boundary derivative blowup.
 3. **Unconditional Siegel–Walfisz (`BombieriVinogradov/`, `Robin1984/`, `PrimeNumberTheoremAnd/`,
-   `Sieve/SiegelWalfiszFromCharacters.lean`):** Uses `BombieriVinogradov.SiegelWalfisz.siegel_walfisz`
-   (vendored from `kimihiro64/bombieri-vinogradov`) together with character orthogonality,
-   `ψ(x) - θ(x) = O(√x log x)`, and trivial bounds for `q > (log x)^(A + 2)` to establish
-   `SiegelWalfiszTheta` for all moduli `q ≥ 1`.
-4. **From `GEHAt ϑ` to `EH[ϑ]` and rough-number equidistribution (`GEHCutoffProof.lean`,
-   `ThetaLevelProof.lean`, `RoughLevelProof.lean`):** `GEHCutoffProof` cuts Claim 2.6 to arbitrary
-   windows `[X₁, X₂] ⊆ [x, 3x]` uniformly by splitting `α` into blocks of ratio
-   `1 + (log x)^(-k)` and applying `GEHAt ϑ` to a worst-case block sequence. `ThetaLevelProof`
-   (Proposition 2.7) applies Vaughan's identity at `u = v = x ^ ((1 - ϑ) / 4)` to deduce uniform
-   `EH[ϑ]` (`ThetaLevelU ϑ`) from `GEHCutoff ϑ` and `SiegelWalfiszTheta`. `RoughLevelProof`
-   proves Polymath8b (63) (`RoughLevel ϑ`) by decomposing `x^ε`-rough integers into logarithmic
-   blocks of width `δ = (log x)^(-(A + 3))` and routing the prime, composite, and repeated-block
-   pieces through `ThetaLevelU ϑ` and `GEHCutoff ϑ`.
+   `Sieve/SiegelWalfiszFromCharacters.lean`, `Sieve/AsymptoticsProof.lean`):**
+   `AsymptoticsProof.lean` obtains the character form `CharacterSiegelWalfisz`
+   (`Sieve/Interfaces4.lean`) from `BombieriVinogradov.SiegelWalfisz.siegel_walfisz` (vendored
+   from `kimihiro64/bombieri-vinogradov`). `SiegelWalfiszFromCharacters.lean` deduces
+   `SiegelWalfiszTheta` for all moduli `q ≥ 1` from it, using character orthogonality,
+   `ψ(x) - θ(x) = O(√x log x)`, and trivial bounds for `q > (log x)^(A + 2)`.
+4. **From `GEHAt ϑ` to a level of distribution for the primes and for rough numbers
+   (`GEHCutoffProof.lean`, `ThetaLevelProof.lean`, `RoughLevelProof.lean`):** `GEHCutoffProof`
+   proves `GEHCutoff ϑ` (`Sieve/Interfaces2.lean`), a form of Claim 2.6 with the convolution cut
+   to an arbitrary window `[X₁, X₂] ⊆ [x, 3x]`, uniformly in the window, for `α` supported on
+   `[x^ε, x^(1-ε)]` and `β ≥ 0`, both bounded by a power of `log x`. It splits `α` into blocks
+   of ratio `1 + (log x)^(-k)` and applies `GEHAt ϑ` to a worst-case block sequence.
+   `ThetaLevelProof` follows the argument of Proposition 2.7: it applies Vaughan's identity at
+   `u = v = x ^ ((1 - ϑ) / 4)` to deduce `ThetaLevelU ϑ` from `GEHCutoff ϑ` and
+   `SiegelWalfiszTheta`. `ThetaLevelU ϑ` is the level of distribution `ϑ` for the weight
+   `θ(n) = log n` on primes, uniformly over windows `[X₁, X₂] ⊆ [x, 3x]`; this is the form of
+   `EH[ϑ]` that the rest of the proof uses. The von Mangoldt form of Claim 2.2 (`EHAt` in
+   `Statement.lean`) is defined but is not proved or used. `RoughLevelProof` proves Polymath8b
+   (63) (`RoughLevel ϑ`) by decomposing `x^ε`-rough integers into logarithmic blocks of width
+   `δ = (log x)^(-(A + 3))` and routing the prime, composite, and repeated-block pieces through
+   `ThetaLevelU ϑ`, `GEHCutoff ϑ` and `SiegelWalfiszTheta`.
 5. **Sieve asymptotics — Theorems 3.5 and 3.6 (ii) for `k = 3` (`FourierRep.lean`, `Lemma41.lean`,
    `LevelSieve.lean`, `PrimePNTBounds.lean`, `ChebyshevWindowProof.lean`, `HilbertSimplex.lean`,
    `HilbertId.lean`, `PrimeSimplexAsymptotic.lean`, `AlmostPrimeMain.lean`, `RoughMeanProof.lean`,
@@ -109,16 +119,24 @@ around named intermediate propositions in `src/GEHPrimeGaps/Sieve/Interfaces*.le
    - `LevelSieve` proves a single `k = 3` sieve-insertion lemma for any `x^δ`-rough weight with a
      level of distribution `ϑ`. Specializing to `chebyshevTheta` (with `ChebyshevWindowProof`
      from `PrimeNumberTheoremAnd.MediumPNT`) gives Theorem 3.5 (`PrimeAsymptotic ϑ`).
-   - For Theorem 3.6 (ii) (`NonPrimeAsymptotic ϑ`), `NonPrimeProof` splits `n + h₀` at least prime
-     factor `x^ε`. The rough part goes through `LevelSieve`, `RoughLevel ϑ`, and `RoughMean`
-     (eq. (64), proved in `AlmostPrimeMain` + `PrimeSimplexAsymptotic` + `HilbertId`, which proves
-     Lemma 4.4 and the Hilbert-space variance identity eqs. (66)–(70)). The smooth part is
-     `O(ε B⁻³ x / W)` by `AlmostPrimalityProof` (Proposition 4.2 eq. (49), via the Fourier bound
-     `4^ω(m)`, a single Euler product, Lemma 4.1 Selberg upper bound, and Chebyshev's bound).
+   - For Theorem 3.6 (ii) (`NonPrimeAsymptotic ϑ`), `NonPrimeProof` splits according to whether
+     the least prime factor of `n + h₀` exceeds `x^ε`. The rough part goes through `LevelSieve`,
+     `RoughLevel ϑ`, and `RoughMean` (eq. (64), proved in `AlmostPrimeMain`,
+     `PrimeSimplexAsymptotic`, `HilbertSimplex` (Lemma 4.4) and `HilbertId` (the Hilbert-space
+     variance identity, eqs. (66)–(70))). The remaining part, where `n + h₀` has a prime factor
+     at most `x^ε`, is `O(ε B⁻³ x / W)` by `AlmostPrimalityProof` (the consequence of
+     Proposition 4.2 eq. (49) used in §4.5, via the Fourier bound `4^ω(m)`, a single Euler
+     product, Lemma 4.1 Selberg upper bound, and Chebyshev's bound).
 6. **Endgame (`Reduction/Assembly.lean`, `Reduction/Main.lean`, `Reduction/Final.lean`,
-   `Arithmetic/Admissible.lean`, `Arithmetic/ManyPrimes.lean`):** Combines `SmoothTensorSystem ϑ`
-   with `NonPrimeAsymptotic ϑ` and `PrimeAsymptotic ϑ` via Lemma 3.4 (`ManyPrimes.lean`) to prove
-   `DHL 3 2`, then applies `DHL 3 2` to the admissible 3-tuple `{0, 2, 6}` to conclude `H₁ ≤ 6`.
+   `Arithmetic/Admissible.lean`, `Arithmetic/ManyPrimes.lean`):** The sieve weight is
+   `ν(n) = (∑_j c_j ∏_i λ_{f_{j,i}}(n + h_i))²`, built from a `SmoothTensorSystem ϑ`.
+   `Assembly.lean` bounds `∑ ν(n)` from above with `NonPrimeAsymptotic ϑ`, using the support
+   condition (93) to find, for each pair of terms, a coordinate to which Theorem 3.6 (ii)
+   applies. It bounds `∑ ν(n) θ(n + h_i)` from below with `PrimeAsymptotic ϑ`, using
+   `X² ≥ 2 X X₁ - X₁²`, condition (94) and the support bound on `g`. Lemma 3.4
+   (`ManyPrimes.lean`) then gives `DHL 3 2`, and `DHL 3 2` applied to the admissible 3-tuple
+   `{0, 2, 6}` gives `H₁ ≤ 6`. `Main.lean` uses the hypothesis at the single level
+   `ϑ = (1 + 2 I / J) / 2`, which is about `1 - 1.4 × 10⁻⁸`.
 
 ## Scope and limitations
 
@@ -126,11 +144,18 @@ around named intermediate propositions in `src/GEHPrimeGaps/Sieve/Interfaces*.le
   `GeneralizedElliottHalberstam`.
 - Does not prove GEH, any other part of Polymath8b Theorem 1.4 or Theorem 3.2, or the Section 8
   parity-problem discussion showing that sieve methods of this kind cannot reach below `6`.
+- Theorems 3.5, 3.6 (ii) and 3.14 are proved only in the case `k = 3` needed for `DHL[3, 2]`,
+  and of Proposition 4.2 only the consequence of eq. (49) used in §4.5. Proposition 2.7 is
+  proved in the form `ThetaLevelU ϑ` described in step 4, not for the von Mangoldt function.
 - `Sieve/SiegelWalfiszProof.lean` (and its interface `Sieve/Interfaces3.lean`) contain an
   alternative derivation of `SiegelWalfiszTheta` from `BombieriVinogradovStatement` taken as a
-  hypothesis. That theorem is **not** used by `AsymptoticsProof.lean` or `Solution.lean` (only
-  three elementary helper lemmas in `SiegelWalfiszProof.lean` are imported by
-  `SiegelWalfiszFromCharacters.lean`).
+  hypothesis. That theorem is **not** used by `AsymptoticsProof.lean` or `Solution.lean`.
+  `SiegelWalfiszFromCharacters.lean` imports the file, but uses only three elementary helper
+  lemmas from it (`card_mod_le_real`, `log_rpow_le`, `one_le_log_of_three_le`).
+- Related formalization: Axiom Math's [`PrimeGapsLib`](https://github.com/AxiomMath/PrimeGapsLib)
+  (Palomar `PALOMAR-2026-08-18-000002`) proves, from the Bombieri–Vinogradov theorem as a
+  hypothesis, that prime gaps are at most `246` infinitely often, following the same paper. This
+  repository does not import or copy it.
 
 ## Layout
 
@@ -141,10 +166,11 @@ around named intermediate propositions in `src/GEHPrimeGaps/Sieve/Interfaces*.le
 | `src/GEHPrimeGaps/Variational/` | Theorem 3.15: piecewise polynomial on `(3/2)·R₃` with `ε = 1/4`, vanishing marginals, and `J(F) > 2 I(F)` |
 | `src/GEHPrimeGaps/Arithmetic/` | the `W`-trick, `{0, 2, 6}` admissibility, Lemma 3.4, divisor bounds, algebra of `discrepancy` |
 | `src/GEHPrimeGaps/Sieve/Interfaces*.lean` | named intermediate propositions (`Interfaces3.lean` is for the unused BV route) |
+| `src/GEHPrimeGaps/Sieve/Weights.lean`, `Asymptotics.lean` | the sieve weights `λ_F`, and the statements `PrimeAsymptotic ϑ` and `NonPrimeAsymptotic ϑ` |
 | `src/GEHPrimeGaps/Sieve/FourierRep.lean`, `Lemma41*.lean` | Lemma 4.1 (uniform Fourier/zeta sieve asymptotic) |
 | `src/GEHPrimeGaps/Sieve/LevelSieve.lean` | `k = 3` level-of-distribution sieve insertion; Theorem 3.5 from `EH` |
 | `src/GEHPrimeGaps/Sieve/GEHCutoffProof.lean` | Claim 2.6 cut uniformly to a window `[X₁, X₂] ⊆ [x, 3x]` |
-| `src/GEHPrimeGaps/Sieve/ThetaLevelProof.lean` | Proposition 2.7: `GEH[ϑ]` implies uniform `EH[ϑ]` via Vaughan's identity |
+| `src/GEHPrimeGaps/Sieve/ThetaLevelProof.lean` | the argument of Proposition 2.7: `GEHCutoff ϑ` and Siegel–Walfisz give `ThetaLevelU ϑ` via Vaughan's identity |
 | `src/GEHPrimeGaps/Sieve/RoughLevelProof.lean` | eq. (63): level of distribution on `x^ε`-rough integers |
 | `src/GEHPrimeGaps/Sieve/HilbertSimplex.lean`, `HilbertId.lean` | Lemma 4.4 and Hilbert-space variance identity (eqs. (66)–(70)) |
 | `src/GEHPrimeGaps/Sieve/PrimePNTBounds.lean`, `PrimeSimplexAsymptotic.lean`, `AlmostPrimeMain.lean`, `RoughMeanProof.lean` | eq. (64): almost-prime dyadic mean and convergence to `∫₀¹ F' G'` |
@@ -169,7 +195,10 @@ and `AxiomMath/PrimeNumberTheoremAnd` (all Apache-2.0), as documented in
 - The first version (the statements in `Challenge.lean`, the variational certificate of
   Theorem 3.15, the arithmetic/combinatorial modules, `Sieve/Weights.lean`, Lemma 4.4 and the
   Hilbert-space variance identity in `HilbertSimplex.lean`/`HilbertId.lean`, and initial drafts
-  of remaining analytic files) was written with Google Antigravity (Gemini).
+  of remaining analytic files) was written with Google Antigravity (Gemini 4 Neon, high
+  reasoning, and Gemini 4 Helium). The same tools later drafted the proof outline above and
+  aligned the module docstrings with it; the outline was then checked against the Lean source
+  and corrected with Claude Code.
 - The proof architecture after that, the reduction to named intermediate statements, the vendoring
   of the Siegel–Walfisz proof and `PrimeNumberTheoremAnd` modules, and the final assembly were
   done with Claude Code (Claude Fable 5.2). The remaining analytic files were written or repaired
@@ -177,9 +206,10 @@ and `AxiomMath/PrimeNumberTheoremAnd` (all Apache-2.0), as documented in
   before being accepted.
 - The moves from Lean `v4.33.0-rc1` to `v4.38.0-rc2` (proof repairs, listed for the copied code
   in `VENDORED.md`) were made by Claude Sonnet 5.6 subagents and checked the same way.
-- `BombieriVinogradov/` and `Robin1984/` are the work of Jonas Whidden, and
-  `PrimeNumberTheoremAnd/` of the contributors of the Prime Number Theorem And project; see
-  `VENDORED.md`.
+- `BombieriVinogradov/` and `Robin1984/NicolasLandau/` are the work of Jonas Whidden. The two
+  copied files in `Robin1984/Vendor/` come from his fork of `PrimeNumberTheoremAnd`;
+  `RiemannXiDivisorZeros.lean` there is by Matteo Cipollina. `PrimeNumberTheoremAnd/` is the
+  work of the contributors of the Prime Number Theorem And project. See `VENDORED.md`.
 - Checking on Lean `v4.38.0-rc2`: a full `lake build`, `#print axioms` for the three theorems
   (`propext`, `Classical.choice`, `Quot.sound` only), a search for `sorry`, `axiom` and
   `native_decide`, module-header and line-limit checks across all 781 Lean files, a docstring and

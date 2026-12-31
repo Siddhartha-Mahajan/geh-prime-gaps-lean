@@ -596,7 +596,7 @@ private lemma sum_tensor_separate {κ L β₁ β₂ β₃ : Type*} [Fintype κ] 
   rw [Finset.mul_sum]
   exact Finset.sum_congr rfl fun l₃ _ => by ring
 
-/-! ### `HasMixedPartials3`, `conv3D` uniform convergence, and `anti3` -/
+/-! ### `HasMixedPartials3` and `conv3D` uniform convergence -/
 
 private structure HasMixedPartials3 (h : Bool × Bool × Bool → ℝ × ℝ × ℝ → ℝ) : Prop where
   cont : ∀ b, Continuous (h b)

@@ -9,9 +9,11 @@ project:
     liminf (p_{n+1} - p_n) <= 6. It is obtained from DHL[3, 2] (Theorem 3.2 (xii)): every
     admissible set of at least three shifts has infinitely many translates containing two
     primes. The result is conditional: the conjecture is a hypothesis and is not proved. The
-    proof follows the paper: the epsilon-enlarged sieve criterion (Theorem 3.14), the
-    variational bound of Theorem 3.15 for k = 3 and epsilon = 1/4, the asymptotics of Theorems
-    3.5 and 3.6 (ii) with Lemma 4.1 and Proposition 4.2, and Proposition 2.7 (GEH implies EH).
+    proof follows the paper, in the case k = 3 only: the epsilon-enlarged sieve criterion
+    (Theorem 3.14), the variational bound of Theorem 3.15 for epsilon = 1/4, the asymptotics of
+    Theorems 3.5 and 3.6 (ii) with Lemma 4.1 and the consequence of Proposition 4.2 that they
+    use, and the argument of Proposition 2.7 (GEH implies EH), carried out for the weight log p
+    on primes.
     The Siegel–Walfisz theorem, which the argument needs unconditionally, is taken from Jonas
     Whidden's formalization of the Bombieri–Vinogradov theorem, copied into the repository. The
     proof uses only the axioms propext, Classical.choice and Quot.sound.
@@ -32,20 +34,23 @@ sources:
     authors:
       - "D. H. J. Polymath"
     id: "https://arxiv.org/abs/1407.4897"
-    type: "article"
+    type: "paper"
     location: "Theorem 1.4 (xii); Theorem 3.2 (xii); Claim 2.6; Proposition 2.7; Theorems 3.5, 3.6 (ii), 3.14, 3.15; Lemma 3.4; Lemma 4.1; Proposition 4.2"
     relationship: "formalizes"
     note: >-
       Research in the Mathematical Sciences 1:12 (2014). Formalizes Theorem 1.4 (xii) and
       Theorem 3.2 (xii) under the generalized Elliott–Halberstam conjecture. The other parts of
-      Theorems 1.4 and 3.2 are not formalized here.
+      Theorems 1.4 and 3.2 are not formalized here. Of the other results listed under
+      `location`, Theorems 3.5, 3.6 (ii) and 3.14 are proved only for k = 3, Proposition 4.2
+      only in the consequence of its eq. (49) used in §4.5, and Proposition 2.7 for the weight
+      log p on primes, uniformly over windows, not for the von Mangoldt function.
   - title: "Primes in arithmetic progressions to large moduli"
     authors:
       - "Enrico Bombieri"
       - "John B. Friedlander"
       - "Henryk Iwaniec"
     id: "https://doi.org/10.1007/BF02399204"
-    type: "article"
+    type: "paper"
     location: "Conjecture 1"
     relationship: "background"
     note: >-
@@ -56,16 +61,17 @@ sources:
     authors:
       - "Peter D. T. A. Elliott"
       - "Heini Halberstam"
-    type: "article"
+    id: "https://zbmath.org/0238.10030"
+    type: "paper"
     relationship: "background"
     note: >-
       Symposia Mathematica, Vol. IV (INDAM, Rome, 1968/69), 59–72. Source of the ordinary
-      Elliott–Halberstam conjecture (deduced from GEH in Proposition 2.7).
+      Elliott–Halberstam conjecture, which Polymath8b deduces from GEH in Proposition 2.7.
   - title: "Small gaps between primes"
     authors:
       - "James Maynard"
     id: "https://doi.org/10.4007/annals.2015.181.1.7"
-    type: "article"
+    type: "paper"
     location: "Theorem 1.4"
     relationship: "background"
     note: >-
@@ -95,13 +101,19 @@ related_formalizations:
       The 82 modules that the Siegel–Walfisz proof and `PrimePNTBounds.lean` import are copied
       into `PrimeNumberTheoremAnd/` (Apache-2.0), without their blueprint annotations and with
       the proof repairs listed in `VENDORED.md`.
+  - id: "https://github.com/AxiomMath/PrimeGapsLib/tree/1faa7b14e82ddebc2772dfb9153922f01b106477"
+    relationship: "independent"
+    note: >-
+      PALOMAR-2026-08-18-000002. Proves, with the Bombieri–Vinogradov theorem as a hypothesis,
+      that gaps between primes are at most 246 infinitely often, following the same paper. It is
+      not imported or copied here.
 status:
   scope: >-
     Proves, with the generalized Elliott–Halberstam conjecture as hypothesis, that admissible
     sets of at least three shifts have infinitely many translates containing two primes, and
     that p_{n+1} - p_n <= 6 for arbitrarily large n. Does not prove the conjecture, any other
     part of Polymath8b Theorem 1.4, or the parity-problem statement that 6 cannot be improved
-    by these methods.
+    by these methods. The intermediate results of the paper are proved only in the case k = 3.
   sorry_count: 0
   sorry_in_definitions: 0
   axioms:
@@ -147,13 +159,16 @@ automation:
     - method: "agent"
       framework: "Google Antigravity"
       models:
-        - "Gemini"
+        - "Gemini 4 Neon (high reasoning)"
+        - "Gemini 4 Helium"
       notes: >-
         Directed by Siddhartha Mahajan. Wrote the first version: the statements in
         `Challenge.lean`, the variational certificate (Theorem 3.15), the arithmetic/combinatorial
         modules (`Admissible`, `ManyPrimes`, `DivisorBounds`, `Sieve/Weights`), the Lemma 4.4 and
         Hilbert-space variance identity (`HilbertSimplex`, `HilbertId`), and initial drafts of
-        remaining analytic files, several of which did not yet compile.
+        remaining analytic files, several of which did not yet compile. Later drafted the proof
+        outline in the README and aligned the module docstrings with it; the outline was then
+        checked against the Lean source and corrected with Claude Code.
     - method: "agent"
       framework: "Claude Code"
       models:
@@ -173,7 +188,7 @@ automation:
         the individual analytic files under `src/GEHPrimeGaps/Sieve/` and
         `src/GEHPrimeGaps/Reduction/TensorApprox.lean`, and repaired proofs for the moves from
         Lean v4.33.0-rc1 to v4.38.0-rc2. Each delivery was accepted only after a build and an
-        axiom check.
+        axiom check. Also checked the README and this file against the Lean source.
 fidelity:
   divergences: >-
     The hypothesis is the Lean proposition `GeneralizedElliottHalberstam`, defined in
@@ -182,8 +197,13 @@ fidelity:
     infinitely many primes p". DHL[3, 2] is stated for admissible sets of at least three shifts.
     Inside the proof the sieve asymptotics are organized differently from the paper (one lemma
     for a weight with a level of distribution supported on integers with no small prime
-    factor), and only the case needed for DHL[3, 2] is carried to the end; this does not affect
-    the statements.
+    factor), and only the case needed for DHL[3, 2] is carried to the end. Proposition 2.7 is
+    proved for the weight log p on primes, uniformly over windows [X1, X2] inside [x, 3x]
+    (`ThetaLevelU`), through a windowed form of Claim 2.6 (`GEHCutoff`); the von Mangoldt form
+    `EHAt` of Claim 2.2 is defined but not proved. The proof of eq. (49) of Proposition 4.2
+    takes three shortcuts, described in the docstring of `Sieve/AlmostPrimalityProof.lean`. The
+    hypothesis is used at the single level theta = (1 + 2 I / J) / 2, about 1 - 1.4e-8, where
+    I and J are the two integrals of Theorem 3.15. None of this affects the statements.
 review:
   status: "self-assessed"
   notes: >-

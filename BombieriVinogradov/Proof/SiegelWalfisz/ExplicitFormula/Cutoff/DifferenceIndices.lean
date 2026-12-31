@@ -23,43 +23,43 @@ def retainedCriticalZeroCutoffDifference
     Finset (SymmetricCompletedZeroIndex chi) := by
   classical
   exact (retainedCriticalZeroIndices chi Tprime exceptional).filter fun p =>
-    Not ((retainedCriticalZeroIndices chi T exceptional :
-      Set (SymmetricCompletedZeroIndex chi)) p)
+    Not (p ∈ (retainedCriticalZeroIndices chi T exceptional :
+      Set (SymmetricCompletedZeroIndex chi)))
 
 @[simp] theorem mem_retainedCriticalZeroCutoffDifference_iff
     {N : Nat} [NeZero N] {chi : DirichletCharacter Complex N}
     {T Tprime : Real} {exceptional : Option Complex}
     {p : SymmetricCompletedZeroIndex chi} :
-    (retainedCriticalZeroCutoffDifference chi T Tprime exceptional :
-        Set (SymmetricCompletedZeroIndex chi)) p <->
+    p ∈ (retainedCriticalZeroCutoffDifference chi T Tprime exceptional :
+        Set (SymmetricCompletedZeroIndex chi)) <->
       And
-        ((retainedCriticalZeroIndices chi Tprime exceptional :
-          Set (SymmetricCompletedZeroIndex chi)) p)
-        (Not ((retainedCriticalZeroIndices chi T exceptional :
-          Set (SymmetricCompletedZeroIndex chi)) p)) := by
+        (p ∈ (retainedCriticalZeroIndices chi Tprime exceptional :
+          Set (SymmetricCompletedZeroIndex chi)))
+        (Not (p ∈ (retainedCriticalZeroIndices chi T exceptional :
+          Set (SymmetricCompletedZeroIndex chi)))) := by
   classical
   unfold retainedCriticalZeroCutoffDifference
   have hForward :
-      ((retainedCriticalZeroIndices chi Tprime exceptional).filter
-          (fun q => Not ((retainedCriticalZeroIndices chi T exceptional :
-            Set (SymmetricCompletedZeroIndex chi)) q)) :
-        Set (SymmetricCompletedZeroIndex chi)) p ->
+      p ∈ ((retainedCriticalZeroIndices chi Tprime exceptional).filter
+          (fun q => Not (q ∈ (retainedCriticalZeroIndices chi T exceptional :
+            Set (SymmetricCompletedZeroIndex chi)))) :
+        Set (SymmetricCompletedZeroIndex chi)) ->
         And
-          ((retainedCriticalZeroIndices chi Tprime exceptional :
-            Set (SymmetricCompletedZeroIndex chi)) p)
-          (Not ((retainedCriticalZeroIndices chi T exceptional :
-            Set (SymmetricCompletedZeroIndex chi)) p)) :=
+          (p ∈ (retainedCriticalZeroIndices chi Tprime exceptional :
+            Set (SymmetricCompletedZeroIndex chi)))
+          (Not (p ∈ (retainedCriticalZeroIndices chi T exceptional :
+            Set (SymmetricCompletedZeroIndex chi)))) :=
     fun hp => Finset.mem_filter.mp hp
   have hBackward :
       And
-          ((retainedCriticalZeroIndices chi Tprime exceptional :
-            Set (SymmetricCompletedZeroIndex chi)) p)
-          (Not ((retainedCriticalZeroIndices chi T exceptional :
-            Set (SymmetricCompletedZeroIndex chi)) p)) ->
-        ((retainedCriticalZeroIndices chi Tprime exceptional).filter
-          (fun q => Not ((retainedCriticalZeroIndices chi T exceptional :
-            Set (SymmetricCompletedZeroIndex chi)) q)) :
-          Set (SymmetricCompletedZeroIndex chi)) p :=
+          (p ∈ (retainedCriticalZeroIndices chi Tprime exceptional :
+            Set (SymmetricCompletedZeroIndex chi)))
+          (Not (p ∈ (retainedCriticalZeroIndices chi T exceptional :
+            Set (SymmetricCompletedZeroIndex chi)))) ->
+        p ∈ ((retainedCriticalZeroIndices chi Tprime exceptional).filter
+          (fun q => Not (q ∈ (retainedCriticalZeroIndices chi T exceptional :
+            Set (SymmetricCompletedZeroIndex chi)))) :
+          Set (SymmetricCompletedZeroIndex chi)) :=
     fun hp => Finset.mem_filter.mpr hp
   exact Iff.intro hForward hBackward
 

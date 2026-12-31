@@ -32,8 +32,8 @@ theorem norm_one_div_retainedCriticalZeroBand_le_one_div
     {T : Real} {exceptional : Option Complex} {k : Nat}
     {p : SymmetricCompletedZeroIndex chi}
     (hk : 1 <= k)
-    (hp : (retainedCriticalZeroBand chi T exceptional k :
-      Set (SymmetricCompletedZeroIndex chi)) p) :
+    (hp : p ∈ (retainedCriticalZeroBand chi T exceptional k :
+      Set (SymmetricCompletedZeroIndex chi))) :
     norm (1 / symmetricCompletedZeroValue p) <= 1 / (k : Real) := by
   have hkNat : 0 < k := Nat.zero_lt_of_lt hk
   have hkReal : 0 < (k : Real) := (Nat.cast_pos).2 hkNat

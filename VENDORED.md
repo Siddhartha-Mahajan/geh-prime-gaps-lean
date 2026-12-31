@@ -63,7 +63,8 @@ declarations in each file is unchanged.
      `BombieriVinogradov/Proof/SiegelWalfisz/ExplicitFormula/PerronError/Estimate/VonMangoldtLSeriesBound.lean`
      (in the source it arrives through `PrimeNumberTheoremAnd.StrongPNT`).
 
-No statement in the copied files was changed.
+No statement in the copied files was changed in meaning. A later Lean version required some to be
+written differently; see below.
 
 ## Proof repairs for newer Lean and Mathlib
 
@@ -80,3 +81,43 @@ Lean `v4.33.0-rc1` to `v4.35.0-rc2`:
 - `BombieriVinogradov/Proof/SiegelWalfisz/ZeroFree/LevelCorrectionEulerProduct.lean` and
   `PrincipalLevelCorrectionLogDerivativeBound.lean`: `logDeriv_prod` is now `logDeriv_fun_prod`.
 - `Robin1984/Vendor/MathlibCompat.lean`: `logDeriv_congr_nhds` deleted, since Mathlib has it.
+
+Lean `v4.35.0-rc2` to `v4.38.0-rc2`:
+
+- **Sets are no longer functions.** `Set α` is now a structure, so `S x` for a set `S` is not
+  accepted. It is written `x ∈ S`, which means the same. This affects theorem statements,
+  hypotheses, intermediate goals and the body of the definition
+  `retainedCriticalZeroCutoffDifference`, in 57 files under `BombieriVinogradov/`, most of them in
+  `Proof/SiegelWalfisz/ExplicitFormula/` and `Assembly/SiegelWalfisz/ExplicitFormula/`. Nothing else
+  changed in these files except as listed below.
+- **`Union.union` on finite sets.** Written `∪`, in `CandidateValues.lean` (the definition
+  `explicitFormulaResidueCandidateValues`), `CandidateValueSum.lean`, `ValuePartition.lean`,
+  `ExceptionalValuePartition.lean` and `TwoSidedZeroHeightSelection.lean`.
+- **`noncomputable` added** to the set definitions `siegelCauchyCircle`
+  (`SiegelProduct/Cauchy/Geometry.lean`) and `siegelAnalyticDomain`
+  (`SiegelProduct/Cauchy/AnalyticDomain.lean`).
+- **Changed Mathlib signatures.** `DifferentiableAt.ofReal_cpow_const` and
+  `Complex.deriv_ofReal_cpow_const` take the exponent first
+  (`BombieriVinogradov/Helpers/DirichletCharacter/CpowDerivative.lean`,
+  `PrimeNumberTheoremAnd/Mathlib/Analysis/SpecialFunctions/Pow/Deriv.lean`).
+  `Complex.exp_nat_mul` is replaced by `Complex.exp_natCast_mul`
+  (`Mathlib/Analysis/Complex/ExpPoly/Growth.lean`).
+- **Imports added**, for declarations that are no longer imported transitively:
+  `BombieriVinogradov/.../Positivity/Expansion.lean`, `.../Cauchy/LFunctionBlockEquality.lean`, and
+  under `PrimeNumberTheoremAnd/Mathlib/`: `Analysis/Complex/CartanBound.lean`,
+  `NumberTheory/LSeries/RiemannZeta.lean`, `RiemannZetaPartialSum.lean` and
+  `RiemannZetaAbelContinuation.lean`. In
+  `Analysis/Complex/ValueDistribution/LogCounting/Growth.lean` the removed module
+  `...Integrability.LogMeromorphic` is replaced by `...Integrability.Log`.
+- **Proof repairs.** `.../Positivity/Decomposition.lean`: a rewrite before `field_simp`.
+  `PrimeNumberTheoremAnd/StrongPNT.lean`: a longer proof of one algebraic identity, and `div_self`
+  for `mul_div_cancel_left₀`. `Pow/Deriv.lean`: the type of one bound hypothesis is written out.
+- **The 15 files of `PrimeNumberTheoremAnd/` shared with `eh-prime-gaps-lean`** are identical to
+  that project's copies, which were ported at the same time. Six changed, and those changes come
+  from there: `Defs.lean`, `EulerMaclaurin.lean` and `ZetaBounds.lean` (imports; `ZetaBounds.lean`
+  also `IsOpen.and` for `IsOpen.inter`), `MediumPNT.lean` and `MellinCalculus.lean` (proof repairs),
+  and `Tactic/AdditiveCombination.lean`. Mathlib removed `LinearCombinationPrime`, on which the
+  `additive_combination` tactic was built. The tactic is now a short macro for
+  `linear_combination`; the old implementation and its helper declarations are gone, as are its
+  `norm` and `exp` options, which nothing here used.
+- `Robin1984/`: no changes.

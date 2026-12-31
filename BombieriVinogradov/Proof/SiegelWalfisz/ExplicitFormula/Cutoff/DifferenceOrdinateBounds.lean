@@ -21,8 +21,8 @@ theorem abs_im_bounds_of_mem_retainedCriticalZeroCutoffDifference
     {T Tprime : Real} {exceptional : Option Complex}
     {p : SymmetricCompletedZeroIndex chi}
     (hp :
-      (retainedCriticalZeroCutoffDifference chi T Tprime exceptional :
-        Set (SymmetricCompletedZeroIndex chi)) p) :
+      p ∈ (retainedCriticalZeroCutoffDifference chi T Tprime exceptional :
+        Set (SymmetricCompletedZeroIndex chi))) :
     And
       (T <= abs (symmetricCompletedZeroValue p).im)
       (abs (symmetricCompletedZeroValue p).im < Tprime) := by

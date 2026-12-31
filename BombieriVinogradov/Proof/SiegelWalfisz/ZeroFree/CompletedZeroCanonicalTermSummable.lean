@@ -66,7 +66,7 @@ theorem summable_completedZero_canonicalTerm
     refine hSmall.mono ?_
     intro p hp
     let rho : Complex := symmetricCompletedZeroValue p
-    have hStrip : Set.Ioo 0 1 rho.re := by
+    have hStrip : rho.re ∈ Set.Ioo 0 1 := by
       simpa [rho] using
         symmetricCompletedZeroValue_re_mem_Ioo hchi hPrimitive p
     have hRhoNe : Ne rho 0 := by
@@ -90,7 +90,7 @@ theorem summable_completedZero_canonicalTerm
   refine hBig.mono ?_
   intro p hp
   let rho : Complex := symmetricCompletedZeroValue p
-  have hStrip : Set.Ioo 0 1 rho.re := by
+  have hStrip : rho.re ∈ Set.Ioo 0 1 := by
     simpa [rho] using
       symmetricCompletedZeroValue_re_mem_Ioo hchi hPrimitive p
   have hRhoNe : Ne rho 0 := by

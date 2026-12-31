@@ -23,11 +23,11 @@ theorem mem_zeroHeightWindow_or_neg_of_mem_cutoffDifference
     (hTop : Tprime <= T + 1)
     {p : SymmetricCompletedZeroIndex chi}
     (hp :
-      (retainedCriticalZeroCutoffDifference chi T Tprime exceptional :
-        Set (SymmetricCompletedZeroIndex chi)) p) :
+      p ∈ (retainedCriticalZeroCutoffDifference chi T Tprime exceptional :
+        Set (SymmetricCompletedZeroIndex chi))) :
     Or
-      (zeroHeightWindow (chi := chi) (T + 1 / 2) p)
-      (zeroHeightWindow (chi := chi) (-(T + 1 / 2)) p) := by
+      (p ∈ zeroHeightWindow (chi := chi) (T + 1 / 2))
+      (p ∈ zeroHeightWindow (chi := chi) (-(T + 1 / 2))) := by
   let y := (symmetricCompletedZeroValue p).im
   have hBoundsY :
       And (T <= abs y) (abs y < Tprime) := by

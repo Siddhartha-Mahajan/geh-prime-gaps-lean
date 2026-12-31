@@ -30,11 +30,10 @@ theorem symmetricCompletedZeroReflection_mem_retainedCriticalZeroIndices
     {exceptional : Option Complex}
     (hChoice : IsExceptionalZeroChoice c chi exceptional)
     {T : Real} {p : SymmetricCompletedZeroIndex chi}
-    (hp : (retainedCriticalZeroIndices chi T exceptional :
-      Set (SymmetricCompletedZeroIndex chi)) p) :
-    (retainedCriticalZeroIndices chi T exceptional :
-      Set (SymmetricCompletedZeroIndex chi))
-        (symmetricCompletedZeroReflection hchi hPrimitive p) := by
+    (hp : p ∈ (retainedCriticalZeroIndices chi T exceptional :
+      Set (SymmetricCompletedZeroIndex chi))) :
+    (symmetricCompletedZeroReflection hchi hPrimitive p) ∈ (retainedCriticalZeroIndices chi T exceptional :
+      Set (SymmetricCompletedZeroIndex chi)) := by
   have hpData :=
     (mem_retainedCriticalZeroIndices_iff (p := p)).mp hp
   have hpStrip :
@@ -80,9 +79,8 @@ theorem symmetricCompletedZeroReflection_mem_retainedCriticalZeroIndices
     rw [hReflectedValue]
     exact isRetainedZero_one_sub_conj hChoice hpRetained
   have hCriticalMembership :
-      (criticalStripZeroTruncation chi T :
-        Set (SymmetricCompletedZeroIndex chi))
-          (symmetricCompletedZeroReflection hchi hPrimitive p) :=
+      (symmetricCompletedZeroReflection hchi hPrimitive p) ∈ (criticalStripZeroTruncation chi T :
+        Set (SymmetricCompletedZeroIndex chi)) :=
     (mem_criticalStripZeroTruncation_iff
       (p := symmetricCompletedZeroReflection hchi hPrimitive p)).mpr
         (by simpa [symmetricCompletedZeroValue] using hReflectedStrip)

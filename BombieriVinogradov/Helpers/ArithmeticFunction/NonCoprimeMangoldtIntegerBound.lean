@@ -37,15 +37,15 @@ theorem nonCoprimeMangoldtSum_le_natLog_mul_log
   let s : Finset Nat := (Finset.Icc 1 x).filter (fun n => Not (Nat.Coprime n N))
   have hPowerNe : Ne (N ^ Nat.log 2 x) 0 := pow_ne_zero _ hN
   have hCover : forall n : Nat,
-      (s.filter (fun m => Ne (ArithmeticFunction.vonMangoldt m) 0) : Set Nat) n ->
-        ((N ^ Nat.log 2 x).divisors : Set Nat) n := by
+      n ∈ (s.filter (fun m => Ne (ArithmeticFunction.vonMangoldt m) 0) : Set Nat) ->
+        n ∈ ((N ^ Nat.log 2 x).divisors : Set Nat) := by
     intro n hn
     have hNonzeroData :
-        And ((s : Set Nat) n) (Ne (ArithmeticFunction.vonMangoldt n) 0) :=
+        And (n ∈ (s : Set Nat)) (Ne (ArithmeticFunction.vonMangoldt n) 0) :=
       (Finset.mem_filter (s := s) (a := n)
         (p := fun m : Nat => Ne (ArithmeticFunction.vonMangoldt m) 0)).mp hn
     have hBadData :
-        And ((Finset.Icc 1 x : Set Nat) n) (Not (Nat.Coprime n N)) :=
+        And (n ∈ (Finset.Icc 1 x : Set Nat)) (Not (Nat.Coprime n N)) :=
       (Finset.mem_filter (s := Finset.Icc 1 x) (a := n)
         (p := fun m : Nat => Not (Nat.Coprime m N))).mp hNonzeroData.1
     have hnLe : n <= x := (Finset.mem_Icc.mp hBadData.1).2

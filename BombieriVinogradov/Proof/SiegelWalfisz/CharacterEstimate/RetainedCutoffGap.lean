@@ -38,7 +38,7 @@ theorem retainedCriticalZero_re_le_cutoff
     (hData : ExplicitFormulaZeroFreeData c chi)
     (e : Option Complex) (hChoice : IsExceptionalZeroChoice c chi e)
     {T : Real} {p : SymmetricCompletedZeroIndex chi}
-    (hp : (retainedCriticalZeroIndices chi T e : Set (SymmetricCompletedZeroIndex chi)) p) :
+    (hp : p ∈ (retainedCriticalZeroIndices chi T e : Set (SymmetricCompletedZeroIndex chi))) :
     (symmetricCompletedZeroValue p).re <=
       1 - c / (Real.log N + Real.log (T + 2)) := by
   have hMem := (mem_retainedCriticalZeroIndices_iff

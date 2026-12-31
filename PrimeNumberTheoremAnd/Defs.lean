@@ -1,6 +1,7 @@
 module
 public import PrimeNumberTheoremAnd.Fourier
 public import Mathlib.NumberTheory.Chebyshev
+public import Mathlib.Analysis.SpecialFunctions.Log.Deriv
 
 @[expose] public section
 

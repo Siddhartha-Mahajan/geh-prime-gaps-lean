@@ -50,8 +50,8 @@ theorem norm_truncatedCriticalZeroSum_le_exp_gap_mul_reciprocal_sum
     have hRaw : ((1 : Nat) : Real) <= (x : Real) := Nat.cast_le.mpr hx
     simpa only [Nat.cast_one] using hRaw
   have hTerm (p : SymmetricCompletedZeroIndex chi)
-      (hp : (retainedCriticalZeroIndices chi T e :
-        Set (SymmetricCompletedZeroIndex chi)) p) :
+      (hp : p ∈ (retainedCriticalZeroIndices chi T e :
+        Set (SymmetricCompletedZeroIndex chi))) :
       norm ((x : Complex) ^ symmetricCompletedZeroValue p /
         symmetricCompletedZeroValue p) <=
       ((x : Real) * Real.exp (-(c / (Real.log N + Real.log (T + 2))) * Real.log x)) *

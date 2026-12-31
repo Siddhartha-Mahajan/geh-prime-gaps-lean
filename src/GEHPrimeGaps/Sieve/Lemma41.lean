@@ -8,6 +8,7 @@ public import GEHPrimeGaps.Arithmetic.Admissible
 public import GEHPrimeGaps.Sieve.FourierRep
 public import GEHPrimeGaps.Sieve.Interfaces
 public import GEHPrimeGaps.Sieve.Lemma41Defs
+public import Mathlib.MeasureTheory.Integral.Pi
 
 /-!
 # Polymath8b §4.0 Lemma 4.1 (Sieve sum asymptotic)
@@ -2130,12 +2131,6 @@ theorem lemma_4_1_uniform (useTotient : Bool) {k : ℕ}
       rw [show (2 : ℂ) + Complex.I * ((v.1 j : ℂ) + (v.2 j : ℂ)) =
           (2 : ℂ) + Complex.I * (v.1 j : ℂ) + Complex.I * (v.2 j : ℂ) by ring]
       field_simp [htot_c_ne, hd1, hd2, hd3, h1e₁, h1e₂]
-      have hne : (M.totient : ℂ) * (M : ℂ) * (Real.log x : ℂ) ≠ 0 :=
-        mul_ne_zero (mul_ne_zero
-          (by exact_mod_cast (Nat.totient_pos.mpr hM_ge1).ne')
-          (by exact_mod_cast (Nat.one_le_iff_ne_zero.mp hM_ge1)))
-          (by exact_mod_cast hlog_pos.ne')
-      exact mul_div_cancel_left₀ _ hne
     have hη := hδ_prop R e₁ e₂ e₃ (hR_bd.trans hRsmall.le) he₁ he₂ he₃
     rw [hK_eq, show (ker v * (R * ∏ j : Fin k, (1 + e₃ j) / ((1 + e₁ j) * (1 + e₂ j))) - ker v) * W_wt v =
         (R * (∏ j : Fin k, (1 + e₃ j) / ((1 + e₁ j) * (1 + e₂ j))) - 1) * (ker v * W_wt v) by ring,

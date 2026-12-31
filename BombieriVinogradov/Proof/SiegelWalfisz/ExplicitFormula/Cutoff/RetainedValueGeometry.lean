@@ -26,13 +26,13 @@ namespace BombieriVinogradov.SiegelWalfisz
 theorem retainedCriticalZeroValue_mem_strip
     {N : Nat} [NeZero N] {chi : DirichletCharacter Complex N}
     {T : Real} {exceptional : Option Complex} {rho : Complex}
-    (hrho : (retainedCriticalZeroValues chi T exceptional : Set Complex) rho) :
+    (hrho : rho ∈ (retainedCriticalZeroValues chi T exceptional : Set Complex)) :
     And (0 < rho.re) (And (rho.re < 1) (abs rho.im < T)) := by
   classical
   have hWitness := Finset.mem_image.mp hrho
   let p : SymmetricCompletedZeroIndex chi := hWitness.choose
-  have hp : (retainedCriticalZeroIndices chi T exceptional :
-      Set (SymmetricCompletedZeroIndex chi)) p := hWitness.choose_spec.1
+  have hp : p ∈ (retainedCriticalZeroIndices chi T exceptional :
+      Set (SymmetricCompletedZeroIndex chi)) := hWitness.choose_spec.1
   have hValue : symmetricCompletedZeroValue p = rho := hWitness.choose_spec.2
   have hParts := mem_retainedCriticalZeroIndices_iff.mp hp
   have hStrip := mem_criticalStripZeroTruncation_iff.mp hParts.1

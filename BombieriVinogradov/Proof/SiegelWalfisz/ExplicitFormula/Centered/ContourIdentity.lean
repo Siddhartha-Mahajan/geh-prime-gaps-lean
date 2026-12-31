@@ -45,8 +45,8 @@ theorem centeredExplicitFormulaVerticalIntegral_eq_residue_add_boundary
       (RectangleBorder (explicitFormulaContourLowerLeft U T)
         (explicitFormulaContourUpperRight c T))
       {rho | meromorphicOrderAt (explicitFormulaIntegrand chi 1) rho < 0})
-    (hzero : Not ((RectangleBorder (explicitFormulaContourLowerLeft U T)
-      (explicitFormulaContourUpperRight c T)) 0)) :
+    (hzero : Not (0 ∈ RectangleBorder (explicitFormulaContourLowerLeft U T)
+      (explicitFormulaContourUpperRight c T))) :
     centeredExplicitFormulaVerticalIntegral chi x c T =
       centeredRegularizedContourResidueSum chi x U c T +
         centeredExplicitFormulaBrokenBoundaryIntegral chi x U c T := by

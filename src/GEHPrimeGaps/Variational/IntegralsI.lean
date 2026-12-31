@@ -505,7 +505,7 @@ private lemma val_PH : ∫ p in PH, (F_witness p) ^ 2 = 101 / 5120 := by
 
 private lemma partition10_ae :
     (PA ∪ PB ∪ PC ∪ PD ∪ PE ∪ PS ∪ PT ∪ PU ∪ PG ∪ PH : Set (ℝ × ℝ × ℝ)) =ᵐ[volume] R_xyz := by
-  refine Filter.EventuallyEq.symm (ae_eq_set.mpr ⟨?_, ?_⟩)
+  refine Filter.EventuallyEqSet.symm (ae_eq_set.mpr ⟨?_, ?_⟩)
   · have hnull : (volume : Measure (ℝ × ℝ × ℝ))
         ({p | p.1 = 1 / 4} ∪ {p | p.1 = 5 / 8} ∪
          {p | p.2.1 = 1 / 8} ∪ {p | p.2.1 = 1 / 4} ∪

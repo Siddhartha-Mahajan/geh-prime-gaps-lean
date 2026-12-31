@@ -24,11 +24,11 @@ theorem mem_pos_or_neg_zeroHeightWindow_of_mem_retainedCriticalZeroBand
     {N : Nat} [NeZero N] {chi : DirichletCharacter Complex N}
     {T : Real} {exceptional : Option Complex} {k : Nat}
     {p : SymmetricCompletedZeroIndex chi}
-    (hp : (retainedCriticalZeroBand chi T exceptional k :
-      Set (SymmetricCompletedZeroIndex chi)) p) :
+    (hp : p ∈ (retainedCriticalZeroBand chi T exceptional k :
+      Set (SymmetricCompletedZeroIndex chi))) :
     Or
-      ((zeroHeightWindow (chi := chi) (k : Real)) p)
-      ((zeroHeightWindow (chi := chi) (-(k : Real))) p) := by
+      (p ∈ zeroHeightWindow (chi := chi) (k : Real))
+      (p ∈ zeroHeightWindow (chi := chi) (-(k : Real))) := by
   have hBand := mem_retainedCriticalZeroBand_iff.mp hp
   have hLower :
       (k : Real) <= abs (symmetricCompletedZeroValue p).im :=

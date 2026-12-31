@@ -78,8 +78,8 @@ theorem sum_norm_one_div_retainedCriticalZeroBand_zero_le
       intro p hp
       dsimp [M]
       have hpBand :
-          (retainedCriticalZeroBand chi T exceptional 0 :
-            Set (SymmetricCompletedZeroIndex chi)) p := hp
+          p ∈ (retainedCriticalZeroBand chi T exceptional 0 :
+            Set (SymmetricCompletedZeroIndex chi)) := hp
       exact norm_one_div_retainedCriticalZeroBand_zero_le (T := T)
         hc hN hchi hPrimitive hRegularGap hRealUnique hChoice
         hpBand)

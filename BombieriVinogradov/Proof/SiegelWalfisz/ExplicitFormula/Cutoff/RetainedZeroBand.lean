@@ -36,43 +36,43 @@ def retainedCriticalZeroBand
     {N : Nat} [NeZero N] {chi : DirichletCharacter Complex N}
     {T : Real} {exceptional : Option Complex} {k : Nat}
     {p : SymmetricCompletedZeroIndex chi} :
-    (retainedCriticalZeroBand chi T exceptional k :
-      Set (SymmetricCompletedZeroIndex chi)) p <->
+    p ∈ (retainedCriticalZeroBand chi T exceptional k :
+      Set (SymmetricCompletedZeroIndex chi)) <->
       And
-        ((retainedCriticalZeroIndices chi T exceptional :
-          Set (SymmetricCompletedZeroIndex chi)) p)
+        (p ∈ (retainedCriticalZeroIndices chi T exceptional :
+          Set (SymmetricCompletedZeroIndex chi)))
         (And ((k : Real) <= abs (symmetricCompletedZeroValue p).im)
           (abs (symmetricCompletedZeroValue p).im <
             ((k + 1 : Nat) : Real))) := by
   classical
   unfold retainedCriticalZeroBand
   have hForward :
-      ((retainedCriticalZeroIndices chi T exceptional).filter
+      p ∈ ((retainedCriticalZeroIndices chi T exceptional).filter
         (fun q => And ((k : Real) <=
           abs (symmetricCompletedZeroValue q).im)
           (abs (symmetricCompletedZeroValue q).im <
             ((k + 1 : Nat) : Real))) :
-        Set (SymmetricCompletedZeroIndex chi)) p ->
+        Set (SymmetricCompletedZeroIndex chi)) ->
       And
-        ((retainedCriticalZeroIndices chi T exceptional :
-          Set (SymmetricCompletedZeroIndex chi)) p)
+        (p ∈ (retainedCriticalZeroIndices chi T exceptional :
+          Set (SymmetricCompletedZeroIndex chi)))
         (And ((k : Real) <= abs (symmetricCompletedZeroValue p).im)
           (abs (symmetricCompletedZeroValue p).im <
             ((k + 1 : Nat) : Real))) :=
     fun hp => Finset.mem_filter.mp hp
   have hBackward :
       And
-        ((retainedCriticalZeroIndices chi T exceptional :
-          Set (SymmetricCompletedZeroIndex chi)) p)
+        (p ∈ (retainedCriticalZeroIndices chi T exceptional :
+          Set (SymmetricCompletedZeroIndex chi)))
         (And ((k : Real) <= abs (symmetricCompletedZeroValue p).im)
           (abs (symmetricCompletedZeroValue p).im <
             ((k + 1 : Nat) : Real))) ->
-      ((retainedCriticalZeroIndices chi T exceptional).filter
+      p ∈ ((retainedCriticalZeroIndices chi T exceptional).filter
         (fun q => And ((k : Real) <=
           abs (symmetricCompletedZeroValue q).im)
           (abs (symmetricCompletedZeroValue q).im <
             ((k + 1 : Nat) : Real))) :
-        Set (SymmetricCompletedZeroIndex chi)) p :=
+        Set (SymmetricCompletedZeroIndex chi)) :=
     fun hp => Finset.mem_filter.mpr hp
   exact Iff.intro hForward hBackward
 

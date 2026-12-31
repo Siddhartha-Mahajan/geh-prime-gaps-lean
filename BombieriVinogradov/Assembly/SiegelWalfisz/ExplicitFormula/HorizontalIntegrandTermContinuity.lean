@@ -24,7 +24,7 @@ theorem continuousOn_explicitFormulaIntegrand_horizontal
     {N : Nat} [NeZero N] {chi : DirichletCharacter Complex N}
     (hchi : Ne chi 1) (x : Nat) (hx : 0 < x)
     {a b T : Real} (hT : Ne T 0)
-    (hNonzero : forall u : Real, Set.uIcc a b u ->
+    (hNonzero : forall u : Real, u ∈ Set.uIcc a b ->
       Ne (chi.LFunction
         ((u : Complex) + (T : Complex) * Complex.I)) 0) :
     ContinuousOn
@@ -74,7 +74,7 @@ theorem intervalIntegrable_explicitFormulaIntegrand_horizontal
     {N : Nat} [NeZero N] {chi : DirichletCharacter Complex N}
     (hchi : Ne chi 1) (x : Nat) (hx : 0 < x)
     {a b T : Real} (hT : Ne T 0)
-    (hNonzero : forall u : Real, Set.uIcc a b u ->
+    (hNonzero : forall u : Real, u ∈ Set.uIcc a b ->
       Ne (chi.LFunction
         ((u : Complex) + (T : Complex) * Complex.I)) 0) :
     IntervalIntegrable

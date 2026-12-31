@@ -19,7 +19,7 @@ open Metric Set
 namespace BombieriVinogradov.SiegelWalfisz
 
 /-- The fixed circle used for Cauchy's inequalities in the Siegel-product argument. -/
-def siegelCauchyCircle : Set ℂ := sphere 2 (3 / 2 : ℝ)
+noncomputable def siegelCauchyCircle : Set ℂ := sphere 2 (3 / 2 : ℝ)
 
 theorem siegelCauchyCircle_re_lower {s : ℂ} (hs : s ∈ siegelCauchyCircle) :
     (1 / 2 : ℝ) ≤ s.re := by

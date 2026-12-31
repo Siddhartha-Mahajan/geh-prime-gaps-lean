@@ -20,9 +20,9 @@ namespace BombieriVinogradov.SiegelWalfisz
 
 theorem zero_not_mem_optimizedExplicitFormulaContourBorder
     {x : Nat} (hx : 2 < x) {T : Real} (hT : 0 < T) :
-    Not ((RectangleBorder
+    Not (0 ∈ RectangleBorder
       (explicitFormulaContourLowerLeft ((1 : Real) / 2) T)
-      (explicitFormulaContourUpperRight (optimizedPerronLine x) T)) 0) := by
+      (explicitFormulaContourUpperRight (optimizedPerronLine x) T)) := by
   have hDisjoint : Disjoint
       (RectangleBorder
         (explicitFormulaContourLowerLeft ((1 : Real) / 2) T)

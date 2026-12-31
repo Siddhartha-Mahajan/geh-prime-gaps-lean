@@ -39,7 +39,7 @@ private lemma horizontalAntiderivative_hasDerivAt
 
 private lemma horizontalIntegral_div_sq
     (c : Complex) (a b y : Real)
-    (hne : forall t, Set.uIcc a b t ->
+    (hne : forall t, t ∈ Set.uIcc a b ->
       Ne ((t : Complex) + (y : Complex) * Complex.I) 0) :
     HIntegral (fun s : Complex => c / s ^ 2) a b y =
       -c / ((b : Complex) + (y : Complex) * Complex.I) -
@@ -93,7 +93,7 @@ private lemma verticalAntiderivative_hasDerivAt
 
 private lemma verticalIntegral_div_sq
     (c : Complex) (x a b : Real)
-    (hne : forall t, Set.uIcc a b t ->
+    (hne : forall t, t ∈ Set.uIcc a b ->
       Ne ((x : Complex) + (t : Complex) * Complex.I) 0) :
     VIntegral (fun s : Complex => c / s ^ 2) x a b =
       -c / ((x : Complex) + (b : Complex) * Complex.I) -
@@ -149,22 +149,22 @@ theorem rectangleIntegral'_div_sq_eq_zero
     (c z w : Complex)
     (hzero : Not (Membership.mem (RectangleBorder z w) 0)) :
     RectangleIntegral' (fun s : Complex => c / s ^ 2) z w = 0 := by
-  have hbottom : forall t, Set.uIcc z.re w.re t ->
+  have hbottom : forall t, t ∈ Set.uIcc z.re w.re ->
       Ne ((t : Complex) + (z.im : Complex) * Complex.I) 0 := by
     intro t ht heq
     apply hzero
     simpa [heq] using mapsTo_rectangleBorder_left_im z w ht
-  have htop : forall t, Set.uIcc z.re w.re t ->
+  have htop : forall t, t ∈ Set.uIcc z.re w.re ->
       Ne ((t : Complex) + (w.im : Complex) * Complex.I) 0 := by
     intro t ht heq
     apply hzero
     simpa [heq] using mapsTo_rectangleBorder_right_im z w ht
-  have hright : forall t, Set.uIcc z.im w.im t ->
+  have hright : forall t, t ∈ Set.uIcc z.im w.im ->
       Ne ((w.re : Complex) + (t : Complex) * Complex.I) 0 := by
     intro t ht heq
     apply hzero
     simpa [heq] using mapsTo_rectangleBorder_right_re z w ht
-  have hleft : forall t, Set.uIcc z.im w.im t ->
+  have hleft : forall t, t ∈ Set.uIcc z.im w.im ->
       Ne ((z.re : Complex) + (t : Complex) * Complex.I) 0 := by
     intro t ht heq
     apply hzero

@@ -111,7 +111,11 @@ theorem BorelCaratheodoryDeriv {M r R : ℝ} {f : ℂ → ℂ} {z : ℂ}
     (hyp_z : z ∈ Metric.closedBall 0 r) :
     ‖deriv f z‖ ≤ 16 * M * R ^ 2 / (R - r) ^ 3 := by
   have hr' : 2 * M * ((R + r) / 2) ^ 2 / ((R - (R + r) / 2) * ((R + r) / 2 - r) ^ 2) =
-      4 * M * (R + r) ^ 2 / (R - r) ^ 3 := by field_simp; ring
+      4 * M * (R + r) ^ 2 / (R - r) ^ 3 := by
+    have hRr : R - r ≠ 0 := sub_ne_zero.mpr hyp_r.ne'
+    rw [show R - (R + r) / 2 = (R - r) / 2 by ring, show (R + r) / 2 - r = (R - r) / 2 by ring]
+    field_simp
+    ring
   calc ‖deriv f z‖
       _ ≤ 4 * M * (R + r) ^ 2 / (R - r) ^ 3 := hr' ▸
           DerivativeBound Mpos rpos (by linarith) (by linarith) analytic_f zeroAtZero realPartBounded hyp_z
@@ -610,7 +614,7 @@ theorem FinalBound {B r' r R' R : ℝ} {f : ℂ → ℂ} {z : ℂ}
         · simp only [deriv_const', deriv_id'', one_mul, zero_sub]
           rw [div_eq_div_iff (blaschke_sub_ne ρ hρ), one_mul, neg_mul, mul_sub, mul_div, neg_sub, mul_comm _ z, ← mul_div_assoc, sub_left_inj]
           · field_simp
-            exact mul_div_cancel_left₀ _ (star_ne_zero.mpr (ρ_ne_zero ρ hρ))
+            exact div_self (star_ne_zero.mpr (ρ_ne_zero ρ hρ))
           · intro h; apply blaschke_sub_ne ρ hρ
             have hconj : (starRingEnd ℂ) ρ ≠ 0 := star_ne_zero.mpr (ρ_ne_zero ρ hρ)
             have hR : (↑R : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr (ne_of_gt R_pos)

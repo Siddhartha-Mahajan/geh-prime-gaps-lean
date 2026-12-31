@@ -42,16 +42,16 @@ theorem retainedCriticalZero_re_gap
     {exceptional : Option Complex}
     (hChoice : IsExceptionalZeroChoice c chi exceptional)
     {T : Real} {p : SymmetricCompletedZeroIndex chi}
-    (hp : (retainedCriticalZeroIndices chi T exceptional :
-      Set (SymmetricCompletedZeroIndex chi)) p) :
+    (hp : p ∈ (retainedCriticalZeroIndices chi T exceptional :
+      Set (SymmetricCompletedZeroIndex chi))) :
     c / (Real.log N +
       Real.log (abs (symmetricCompletedZeroValue p).im + 2)) <=
         (symmetricCompletedZeroValue p).re := by
   let pReflected : SymmetricCompletedZeroIndex chi :=
     symmetricCompletedZeroReflection hchi hPrimitive p
   have hpReflected :
-      (retainedCriticalZeroIndices chi T exceptional :
-        Set (SymmetricCompletedZeroIndex chi)) pReflected := by
+      pReflected ∈ (retainedCriticalZeroIndices chi T exceptional :
+        Set (SymmetricCompletedZeroIndex chi)) := by
     dsimp [pReflected]
     exact symmetricCompletedZeroReflection_mem_retainedCriticalZeroIndices
       hchi hPrimitive hChoice hp

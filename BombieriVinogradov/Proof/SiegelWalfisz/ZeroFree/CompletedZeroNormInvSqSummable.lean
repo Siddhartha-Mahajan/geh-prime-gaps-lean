@@ -91,7 +91,7 @@ theorem summable_completedZero_norm_inv_sq
       have hDOne : 1 <= d := by
         simpa [d, rho] using hp
       have hDPos : 0 < d := lt_of_lt_of_le (by norm_num) hDOne
-      have hStrip : Set.Ioo 0 1 rho.re := by
+      have hStrip : rho.re ∈ Set.Ioo 0 1 := by
         simpa [rho] using
           symmetricCompletedZeroValue_re_mem_Ioo hchi hPrimitive p
       have hRhoNe : Ne rho 0 := by

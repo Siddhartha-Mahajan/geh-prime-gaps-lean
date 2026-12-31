@@ -43,8 +43,8 @@ theorem norm_one_div_retainedCriticalZero_le
     {exceptional : Option Complex}
     (hChoice : IsExceptionalZeroChoice c chi exceptional)
     {T : Real} {p : SymmetricCompletedZeroIndex chi}
-    (hp : (retainedCriticalZeroIndices chi T exceptional :
-      Set (SymmetricCompletedZeroIndex chi)) p) :
+    (hp : p ∈ (retainedCriticalZeroIndices chi T exceptional :
+      Set (SymmetricCompletedZeroIndex chi))) :
     norm (1 / symmetricCompletedZeroValue p) <=
       (Real.log N +
         Real.log (abs (symmetricCompletedZeroValue p).im + 2)) / c := by

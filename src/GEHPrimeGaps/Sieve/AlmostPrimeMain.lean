@@ -255,7 +255,7 @@ theorem tendsto_c2Eps {F G : ℝ → ℝ} (hF : ContDiff ℝ 1 F) (hG : ContDiff
                   Finset.prod_pos fun i _ => hx.1 i
                 exact div_nonneg (add_nonneg (div_nonneg (sq_nonneg _) hp.le)
                   (div_nonneg (sq_nonneg _) hp.le)) (by norm_num))
-            Set.inter_subset_left.eventuallyLE
+            Set.inter_subset_left.eventuallySubset
       _ = maj r := by
           rw [MeasureTheory.integral_div,
             MeasureTheory.integral_add (integrableOn_orderedSimplex zero_lt_one r hF)
@@ -657,6 +657,7 @@ theorem almostPrime_dyadic_sum_asymptotic
           refine Finset.sum_le_sum fun a ha => ?_
           obtain ⟨i, _, rfl⟩ := Finset.mem_image.mp ha
           rw [(hP i).1.factorization, Finsupp.single_apply]
+          split_ifs <;> omega
         rw [Finset.sum_ite_eq'] at hle
         split_ifs at hle <;> omega
       have hcast_prod : ((∏ i : Fin (r + 1), p i : ℕ) : ℝ) = ∏ i : Fin (r + 1), (p i : ℝ) := by

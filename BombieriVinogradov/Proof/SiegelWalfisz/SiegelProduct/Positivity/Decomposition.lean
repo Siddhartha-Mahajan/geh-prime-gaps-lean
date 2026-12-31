@@ -64,6 +64,8 @@ theorem siegelProductValue_decomposition {N M : ℕ}
   rw [geom_sum_eq ht]
   dsimp [s, t]
   push_cast
+  have hdelta' : (delta : ℂ) ≠ 0 := Complex.ofReal_ne_zero.mpr hdelta.ne'
+  rw [show (1 : ℂ) + delta - 1 = delta by ring, show (1 : ℂ) - delta - 1 = -delta by ring]
   field_simp
   ring
 

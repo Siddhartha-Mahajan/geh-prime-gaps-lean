@@ -31,9 +31,9 @@ theorem LFunction_ne_zero_on_optimizedExplicitFormulaContourBorder
       s.im = -T -> -(1 : Real) / 2 <= s.re -> s.re <= 2 ->
         Ne (chi.LFunction s) 0)
     (p : Complex)
-    (hp : (RectangleBorder
+    (hp : p ∈ RectangleBorder
       (explicitFormulaContourLowerLeft ((1 : Real) / 2) T)
-      (explicitFormulaContourUpperRight (optimizedPerronLine x) T)) p) :
+      (explicitFormulaContourUpperRight (optimizedPerronLine x) T)) :
     Ne (chi.LFunction p) 0 := by
   have hLineLower :
       -((1 : Real) / 2) <= optimizedPerronLine x := by

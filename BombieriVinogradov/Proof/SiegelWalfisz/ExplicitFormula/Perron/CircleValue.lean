@@ -30,7 +30,7 @@ theorem circleIntegral_perronKernelIntegrand_eq
     intro z _
     dsimp [h]
     fun_prop
-  have hw : Metric.ball (0 : Complex) R 0 := Metric.mem_ball_self hR
+  have hw : (0 : Complex) ∈ Metric.ball (0 : Complex) R := Metric.mem_ball_self hR
   have hC := hd.circleIntegral_sub_inv_smul hw
   have hEq : perronKernelIntegrand y =
       fun z : Complex => Inv.inv (z - 0) * h z := by

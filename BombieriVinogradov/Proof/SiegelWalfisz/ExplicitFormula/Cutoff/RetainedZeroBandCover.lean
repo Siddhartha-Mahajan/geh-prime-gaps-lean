@@ -31,11 +31,11 @@ theorem mem_retainedCriticalZeroBand_bandIndex
     {N : Nat} [NeZero N] {chi : DirichletCharacter Complex N}
     {T : Real} {exceptional : Option Complex}
     {p : SymmetricCompletedZeroIndex chi}
-    (hp : (retainedCriticalZeroIndices chi T exceptional :
-      Set (SymmetricCompletedZeroIndex chi)) p) :
-    (retainedCriticalZeroBand chi T exceptional
+    (hp : p ∈ (retainedCriticalZeroIndices chi T exceptional :
+      Set (SymmetricCompletedZeroIndex chi))) :
+    p ∈ (retainedCriticalZeroBand chi T exceptional
       (retainedCriticalZeroBandIndex p) :
-        Set (SymmetricCompletedZeroIndex chi)) p := by
+        Set (SymmetricCompletedZeroIndex chi)) := by
   apply mem_retainedCriticalZeroBand_iff.mpr
   have hLower :
       ((Nat.floor (abs (symmetricCompletedZeroValue p).im) : Nat) : Real) <=
@@ -55,8 +55,8 @@ theorem retainedCriticalZeroBandIndex_lt_ceil
     {N : Nat} [NeZero N] {chi : DirichletCharacter Complex N}
     {T : Real} (hT : 0 < T) {exceptional : Option Complex}
     {p : SymmetricCompletedZeroIndex chi}
-    (hp : (retainedCriticalZeroIndices chi T exceptional :
-      Set (SymmetricCompletedZeroIndex chi)) p) :
+    (hp : p ∈ (retainedCriticalZeroIndices chi T exceptional :
+      Set (SymmetricCompletedZeroIndex chi))) :
     retainedCriticalZeroBandIndex p < Nat.ceil T := by
   have hpData :=
     (mem_retainedCriticalZeroIndices_iff (p := p)).mp hp

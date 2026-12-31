@@ -97,7 +97,7 @@ theorem vIntegral_eq_perronRightArcIntegral
     (holomorphicOn_perronKernelIntegrand hy)
   let vertical : Real -> Complex :=
     fun t => (c : Complex) + (t : Complex) * Complex.I
-  have hVerticalMem (t : Real) : S (vertical t) := by
+  have hVerticalMem (t : Real) : vertical t ∈ S := by
     change 0 < (vertical t).re
     simp [vertical, hc]
   have hVerticalDeriv (t : Real) :
@@ -120,14 +120,14 @@ theorem vIntegral_eq_perronRightArcIntegral
       simpa [vertical] using
         (continuous_perron_vertical_derivative hy hc).intervalIntegrable (-T) T)
   have hArcMem (theta : Real)
-      (htheta : Set.uIcc (-perronRightArcAngle c T)
-        (perronRightArcAngle c T) theta) :
-      S (perronRightArc c T theta) := by
+      (htheta : theta ∈ Set.uIcc (-perronRightArcAngle c T)
+        (perronRightArcAngle c T)) :
+      perronRightArc c T theta ∈ S := by
     change 0 < (perronRightArc c T theta).re
     exact hc.trans_le (perronRightArc_re_ge hc hT htheta)
   have hArcDeriv (theta : Real)
-      (htheta : Set.uIcc (-perronRightArcAngle c T)
-        (perronRightArcAngle c T) theta) :
+      (htheta : theta ∈ Set.uIcc (-perronRightArcAngle c T)
+        (perronRightArcAngle c T)) :
       HasDerivAt (Function.comp F (perronRightArc c T))
         ((perronRightArc c T theta * Complex.I) *
           perronKernelIntegrand y (perronRightArc c T theta)) theta := by

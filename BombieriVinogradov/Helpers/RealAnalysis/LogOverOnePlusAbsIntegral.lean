@@ -43,7 +43,7 @@ theorem intervalIntegral_log_weight_div_abs_add_one_le
     simpa [g, K] using
       intervalIntegrable_log_weight_div_abs_add_one K 0 T
   have hPointwise :
-      forall t : Real, (Set.Icc (-T) T) t -> f t <= g t := by
+      forall t : Real, t ∈ Set.Icc (-T) T -> f t <= g t := by
     intro t ht
     have htAbs : abs t <= T := abs_le.mpr (And.intro ht.1 ht.2)
     have hLogBound :

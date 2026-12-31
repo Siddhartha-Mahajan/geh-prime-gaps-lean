@@ -106,7 +106,7 @@ private lemma exists_delta_l2_translate_le {E : Type*} [NormedAddCommGroup E] [N
   have hmemLp : MemLp f 2 (volume : Measure E) := by
     rcases hf_bdd with ⟨C, hC⟩
     have hfin : volume (tsupport f) < ⊤ := hf_supp.isCompact.measure_lt_top
-    refine MemLp.mono' (memLp_indicator_const 2 (isClosed_tsupport f).measurableSet C
+    refine MemLp.mono' (memLp_indicator_const 2 (isClosed_tsupport f).measurableSet.nullMeasurableSet C
       (Or.inr hfin.ne)) hf_meas.aestronglyMeasurable ?_
     filter_upwards with x
     rw [Real.norm_eq_abs]
@@ -133,7 +133,7 @@ private lemma exists_delta_l2_translate_le {E : Type*} [NormedAddCommGroup E] [N
       have hl : (∫⁻ x : E, ‖(f - g) x‖ₑ ^ (2 : ℕ)) =
           ∫⁻ x : E, ENNReal.ofReal ((f x - g x) ^ 2) := by
         refine lintegral_congr fun x => ?_
-        rw [← ofReal_norm_eq_enorm, Real.norm_eq_abs, Pi.sub_apply,
+        rw [← ofReal_norm, Real.norm_eq_abs, Pi.sub_apply,
           ← ENNReal.ofReal_pow (abs_nonneg _), sq_abs]
       have hsq_eq : (∫⁻ x : E, ‖(f - g) x‖ₑ ^ (2 : ℕ)).toReal = ∫ x : E, (f x - g x) ^ 2 := by
         rw [hl, ← integral_eq_lintegral_of_nonneg_ae (ae_of_all _ fun _ => sq_nonneg _)
@@ -834,7 +834,7 @@ private lemma rescale_translate_witness (w : Variational.VariationalWitness)
     have hT'_sub : T' ⊆ T := fun q ⟨h1, h2, h3⟩ => ⟨by linarith, by linarith, by linarith⟩
     have hmono : ∫ q in T', (M₂ q) ^ 2 ≤ ∫ q in T, (M₂ q) ^ 2 :=
       setIntegral_mono_set hM₂_sq_int.integrableOn
-        (ae_of_all _ fun _ => sq_nonneg _) hT'_sub.eventuallyLE
+        (ae_of_all _ fun _ => sq_nonneg _) hT'_sub.eventuallySubset
     have hM_meas_w : Measurable (fun q : ℝ × ℝ => (Variational.marginalZ w.F q.1 q.2) ^ 2) := by
       have hm0 : Measurable (Function.uncurry fun (q : ℝ × ℝ) (z : ℝ) => w.F (q.1, q.2, z)) :=
         w.measurable.comp ((measurable_fst.comp measurable_fst).prodMk

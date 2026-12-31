@@ -124,7 +124,7 @@ theorem exists_tsum_zero_vertical_weight_le :
       1 / (1 + (T - (symmetricCompletedZeroValue p).im) ^ 2) <=
         4 * (1 / (s - symmetricCompletedZeroValue p)).re := by
     intro p
-    have hStrip : Set.Ioo 0 1 (symmetricCompletedZeroValue p).re :=
+    have hStrip : (symmetricCompletedZeroValue p).re ∈ Set.Ioo 0 1 :=
       symmetricCompletedZeroValue_re_mem_Ioo hchi hPrimitive p
     have hKernel :=
       BombieriVinogradov.ComplexAnalysis.one_div_vertical_gap_sq_le_zeroKernel_re

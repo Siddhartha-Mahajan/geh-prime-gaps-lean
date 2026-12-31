@@ -49,7 +49,7 @@ theorem norm_centeredTruncatedCriticalZeroSum_sub_le_card_mul
     _ <= Finset.sum diff (fun _ => 4 * (x : Real) / T) :=
       Finset.sum_le_sum (fun p hp => by
         have hpSet :
-            (diff : Set (SymmetricCompletedZeroIndex chi)) p := hp
+            p ∈ (diff : Set (SymmetricCompletedZeroIndex chi)) := hp
         simpa [diff, term] using
           norm_centeredZeroTerm_of_mem_cutoffDifference_le
             (x := x) hx (T := T) (Tprime := Tprime) hT

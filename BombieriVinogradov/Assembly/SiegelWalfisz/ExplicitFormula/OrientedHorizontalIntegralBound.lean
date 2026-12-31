@@ -24,12 +24,12 @@ theorem norm_explicitFormulaHorizontalIntegral_sub_one_le
     {N : Nat} [NeZero N] {chi : DirichletCharacter Complex N}
     (hchi : Ne chi 1) (x : Nat) (hx : 2 < x)
     {a b T B : Real} (hT : 0 < abs T)
-    (hRe : forall u : Real, Set.uIcc a b u ->
+    (hRe : forall u : Real, u ∈ Set.uIcc a b ->
       u <= optimizedPerronLine x)
-    (hNonzero : forall u : Real, Set.uIcc a b u ->
+    (hNonzero : forall u : Real, u ∈ Set.uIcc a b ->
       Ne (chi.LFunction
         ((u : Complex) + (T : Complex) * Complex.I)) 0)
-    (hLog : forall u : Real, Set.uIcc a b u ->
+    (hLog : forall u : Real, u ∈ Set.uIcc a b ->
       norm (logDeriv chi.LFunction
         ((u : Complex) + (T : Complex) * Complex.I)) <= B) :
     norm
@@ -61,7 +61,7 @@ theorem norm_explicitFormulaHorizontalIntegral_sub_one_le
       intervalIntegrable_explicitFormulaIntegrand_horizontal
         hchi 1 (by norm_num) hTNe hNonzero
   have hPointwise :
-      forall u : Real, Set.uIcc a b u ->
+      forall u : Real, u ∈ Set.uIcc a b ->
         norm (centered u) <= majorant := by
     intro u hu
     have hsRe : (path u).re <= optimizedPerronLine x := by

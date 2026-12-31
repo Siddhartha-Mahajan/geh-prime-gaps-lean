@@ -22,11 +22,11 @@ theorem norm_centeredExplicitFormulaBottomBoundaryIntegral_le
     (hchi : Ne chi 1) (x : Nat) (hx : 2 < x)
     {T B : Real} (hT : 0 < T)
     (hNonzero : forall u : Real,
-      Set.uIcc (optimizedPerronLine x) (-(1 : Real) / 2) u ->
+      u ∈ Set.uIcc (optimizedPerronLine x) (-(1 : Real) / 2) ->
         Ne (chi.LFunction
           ((u : Complex) + ((-T : Real) : Complex) * Complex.I)) 0)
     (hLog : forall u : Real,
-      Set.uIcc (optimizedPerronLine x) (-(1 : Real) / 2) u ->
+      u ∈ Set.uIcc (optimizedPerronLine x) (-(1 : Real) / 2) ->
         norm (logDeriv chi.LFunction
           ((u : Complex) + ((-T : Real) : Complex) * Complex.I)) <= B) :
     norm (centeredExplicitFormulaBottomBoundaryIntegral chi x
@@ -38,12 +38,12 @@ theorem norm_centeredExplicitFormulaBottomBoundaryIntegral_le
       -(1 : Real) / 2 <= optimizedPerronLine x := by
     linarith [optimizedPerronLine_gt_one hx]
   have hRe : forall u : Real,
-      Set.uIcc (optimizedPerronLine x) (-(1 : Real) / 2) u ->
+      u ∈ Set.uIcc (optimizedPerronLine x) (-(1 : Real) / 2) ->
         u <= optimizedPerronLine x := by
     intro u hu
     rw [Set.uIcc_comm] at hu
     have huBounds :
-        Set.Icc (-(1 : Real) / 2) (optimizedPerronLine x) u := by
+        u ∈ Set.Icc (-(1 : Real) / 2) (optimizedPerronLine x) := by
       simpa [Set.uIcc_of_le hLineLower] using hu
     exact huBounds.2
   have hEndpoint :

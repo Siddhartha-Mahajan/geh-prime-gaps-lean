@@ -32,8 +32,8 @@ theorem unexcludedCriticalZeroValues_eq_exceptionalPartition
     {beta : Complex} (hExceptional : IsExceptionalZero c chi beta)
     {T : Real} (hT : 0 < T) :
     retainedCriticalZeroValues chi T none =
-      Union.union (retainedCriticalZeroValues chi T (some beta))
-        (exceptionalZeroValues (some beta)) := by
+      retainedCriticalZeroValues chi T (some beta) ∪
+        exceptionalZeroValues (some beta) := by
   have hPair := exceptionalPair_mem_unexcludedCriticalZeroValues
     hchi hPrimitive hData hExceptional hT
   apply unexcludedCriticalZeroValues_eq_retained_union_exceptional chi T (some beta)

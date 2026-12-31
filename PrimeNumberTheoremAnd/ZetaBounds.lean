@@ -1,5 +1,6 @@
 module
 public import Batteries.Tactic.Lemma
+public import Mathlib.Analysis.PSeriesComplex
 public import Mathlib.MeasureTheory.Function.Floor
 public import Mathlib.MeasureTheory.Order.Group.Lattice
 public import Mathlib.NumberTheory.Harmonic.Bounds
@@ -881,7 +882,7 @@ lemma ZetaBnd_aux1p (N : ℕ) (Npos : 1 ≤ N) {σ : ℝ} (hσ : σ ∈ Ioc 0 2)
   linarith [hσ.2]
 
 lemma isOpen_aux : IsOpen {z : ℂ | z ≠ 1 ∧ 0 < z.re} := by
-  refine IsOpen.inter isOpen_ne ?_
+  refine IsOpen.and isOpen_ne ?_
   exact isOpen_lt (g := fun (z : ℂ) ↦ z.re) (by continuity) (by continuity)
 
 open MeasureTheory in

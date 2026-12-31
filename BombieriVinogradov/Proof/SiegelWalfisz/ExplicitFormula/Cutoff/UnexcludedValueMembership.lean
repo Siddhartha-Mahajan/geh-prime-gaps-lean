@@ -30,16 +30,16 @@ theorem mem_unexcludedCriticalZeroValues_of_LFunction_eq_zero
     (hchi : Ne chi 1) (hPrimitive : DirichletCharacter.IsPrimitive chi)
     {rho : Complex} (hPos : 0 < rho.re) (hLt : rho.re < 1)
     {T : Real} (hHeight : abs rho.im < T) (hZero : chi.LFunction rho = 0) :
-    (retainedCriticalZeroValues chi T none : Set Complex) rho := by
+    rho ∈ (retainedCriticalZeroValues chi T none : Set Complex) := by
   classical
   have hWitness := exists_mem_criticalStripZeroTruncation_of_LFunction_eq_zero
     hchi hPrimitive hPos hLt hHeight hZero
   let p : SymmetricCompletedZeroIndex chi := hWitness.choose
-  have hp : (criticalStripZeroTruncation chi T :
-      Set (SymmetricCompletedZeroIndex chi)) p := hWitness.choose_spec.1
+  have hp : p ∈ (criticalStripZeroTruncation chi T :
+      Set (SymmetricCompletedZeroIndex chi)) := hWitness.choose_spec.1
   have hValue : symmetricCompletedZeroValue p = rho := hWitness.choose_spec.2
-  have hpNone : (retainedCriticalZeroIndices chi T none :
-      Set (SymmetricCompletedZeroIndex chi)) p :=
+  have hpNone : p ∈ (retainedCriticalZeroIndices chi T none :
+      Set (SymmetricCompletedZeroIndex chi)) :=
     mem_retainedCriticalZeroIndices_iff.mpr (And.intro hp True.intro)
   exact Finset.mem_image.mpr (Exists.intro p (And.intro hpNone hValue))
 

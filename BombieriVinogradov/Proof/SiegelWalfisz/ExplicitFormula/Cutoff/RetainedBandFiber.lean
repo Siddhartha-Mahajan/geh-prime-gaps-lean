@@ -41,8 +41,8 @@ theorem filter_retainedCriticalZeroIndices_bandIndex_eq
   exact Iff.intro
     (fun hp => by
       have hpSet :
-          (retainedCriticalZeroIndices chi T exceptional :
-            Set (SymmetricCompletedZeroIndex chi)) p := hp.1
+          p ∈ (retainedCriticalZeroIndices chi T exceptional :
+            Set (SymmetricCompletedZeroIndex chi)) := hp.1
       have hCanonical := mem_retainedCriticalZeroBand_bandIndex hpSet
       have hCanonicalData :=
         (mem_retainedCriticalZeroBand_iff).mp hCanonical

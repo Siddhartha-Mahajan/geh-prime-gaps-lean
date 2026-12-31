@@ -61,7 +61,7 @@ theorem exists_twoSidedZeroHeight_separated_by_ncard
   let negOrdinates : Finset Real :=
     hNegFinite.toFinset.image
       (fun p => -(symmetricCompletedZeroValue p).im)
-  let forbidden : Finset Real := Union.union posOrdinates negOrdinates
+  let forbidden : Finset Real := posOrdinates ∪ negOrdinates
   choose Tprime hTprimeLower hTprimeUpper hAvoid using
     BombieriVinogradov.RealAnalysis.exists_unitInterval_away_from_finset
       forbidden T

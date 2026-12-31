@@ -36,13 +36,13 @@ theorem mem_retainedCriticalZeroValues_of_completedMultiplicity_eq
       Int.toNat (MeromorphicOn.divisor (symmetricCompletedLFunction psi)
         (Set.univ : Set Complex) s))
     (T : Real) (exceptional : Option Complex) {rho : Complex}
-    (hrho : (retainedCriticalZeroValues chi T exceptional : Set Complex) rho) :
-    (retainedCriticalZeroValues psi T exceptional : Set Complex) rho := by
+    (hrho : rho ∈ (retainedCriticalZeroValues chi T exceptional : Set Complex)) :
+    rho ∈ (retainedCriticalZeroValues psi T exceptional : Set Complex) := by
   classical
   have hWitness := Finset.mem_image.mp hrho
   let p : SymmetricCompletedZeroIndex chi := hWitness.choose
-  have hp : (retainedCriticalZeroIndices chi T exceptional :
-      Set (SymmetricCompletedZeroIndex chi)) p := hWitness.choose_spec.1
+  have hp : p ∈ (retainedCriticalZeroIndices chi T exceptional :
+      Set (SymmetricCompletedZeroIndex chi)) := hWitness.choose_spec.1
   have hpValue : symmetricCompletedZeroValue p = rho := hWitness.choose_spec.2
   have hParts := mem_retainedCriticalZeroIndices_iff.mp hp
   have hStrip := mem_criticalStripZeroTruncation_iff.mp hParts.1
@@ -54,8 +54,8 @@ theorem mem_retainedCriticalZeroValues_of_completedMultiplicity_eq
   let q : SymmetricCompletedZeroIndex psi := hMove.choose
   have hqValue : symmetricCompletedZeroValue q = symmetricCompletedZeroValue p :=
     hMove.choose_spec
-  have hqTruncated : (criticalStripZeroTruncation psi T :
-      Set (SymmetricCompletedZeroIndex psi)) q := by
+  have hqTruncated : q ∈ (criticalStripZeroTruncation psi T :
+      Set (SymmetricCompletedZeroIndex psi)) := by
     apply mem_criticalStripZeroTruncation_iff.mpr
     change And (0 < (symmetricCompletedZeroValue q).re)
       (And ((symmetricCompletedZeroValue q).re < 1)
@@ -65,8 +65,8 @@ theorem mem_retainedCriticalZeroValues_of_completedMultiplicity_eq
   have hqKept : IsRetainedZero exceptional (symmetricCompletedZeroValue q) := by
     rw [hqValue]
     exact hParts.2
-  have hqRetained : (retainedCriticalZeroIndices psi T exceptional :
-      Set (SymmetricCompletedZeroIndex psi)) q :=
+  have hqRetained : q ∈ (retainedCriticalZeroIndices psi T exceptional :
+      Set (SymmetricCompletedZeroIndex psi)) :=
     mem_retainedCriticalZeroIndices_iff.mpr (And.intro hqTruncated hqKept)
   exact Finset.mem_image.mpr
     (Exists.intro q (And.intro hqRetained (hqValue.trans hpValue)))

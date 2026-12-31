@@ -32,8 +32,8 @@ theorem exceptionalPair_mem_unexcludedCriticalZeroValues
     {c : Real} (hData : ExplicitFormulaZeroFreeData c chi)
     {beta : Complex} (hExceptional : IsExceptionalZero c chi beta)
     {T : Real} (hT : 0 < T) :
-    And ((retainedCriticalZeroValues chi T none : Set Complex) beta)
-      ((retainedCriticalZeroValues chi T none : Set Complex) (1 - beta)) := by
+    And (beta ∈ (retainedCriticalZeroValues chi T none : Set Complex))
+      ((1 - beta) ∈ (retainedCriticalZeroValues chi T none : Set Complex)) := by
   have hBetaHeight : abs beta.im < T := by
     simpa [hExceptional.2.1] using hT
   have hBeta := mem_unexcludedCriticalZeroValues_of_LFunction_eq_zero

@@ -1097,10 +1097,12 @@ theorem exists_smoothTensorSystem (w : Variational.VariationalWitness) (ϑ : ℝ
           rw [Set.indicator_of_notMem hz, Set.indicator_of_notMem hmem]
       · rw [Set.indicator_of_notMem hy]
         exact integral_eq_zero_of_ae (ae_of_all _ fun z =>
-          Set.indicator_of_notMem (fun h => hy h.2.1) _)
+          Set.indicator_of_notMem (fun (h : (x, y, z) ∈
+            Set.Ioc (0 : ℝ) 1 ×ˢ (Set.Ioc (0 : ℝ) 1 ×ˢ Set.Ioc (0 : ℝ) 1)) => hy h.2.1) _)
     · rw [Set.indicator_of_notMem hx]
       exact integral_eq_zero_of_ae (ae_of_all _ fun q =>
-        Set.indicator_of_notMem (fun h => hx h.1) _)
+        Set.indicator_of_notMem (fun (h : (x, q) ∈
+          Set.Ioc (0 : ℝ) 1 ×ˢ (Set.Ioc (0 : ℝ) 1 ×ˢ Set.Ioc (0 : ℝ) 1)) => hx h.1) _)
   have hJ₃_lt : I₃ < J₃ := by
     have : J₃ = 3 * ∫ x in (0 : ℝ)..R, ∫ y in (0 : ℝ)..(R - x), (∫ z : ℝ, F₃ (x, y, z)) ^ 2 := by
       dsimp [J₃]; simp_rw [← hM_eq_univ]

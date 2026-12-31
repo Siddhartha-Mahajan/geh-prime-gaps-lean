@@ -1,6 +1,7 @@
 module
 
 public import BombieriVinogradov.Proof.SiegelWalfisz.SiegelProduct.Cauchy.Coefficient
+public import Mathlib.Analysis.Complex.TaylorSeries
 
 @[expose] public section
 

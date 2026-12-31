@@ -848,7 +848,7 @@ lemma hilbL_le_int_hilbK_deriv {a : ℝ} (ha : 0 ≤ a) :
                 ((hL_cont.comp (continuous_const.prodMk continuous_id)).intervalIntegrable 0 (a - t))
                 (((continuousOn_hilbK_shift 1 hd1).comp
                   (continuous_const.prodMk continuous_id).continuousOn
-                  fun s hs => ⟨trivial, hs.1⟩).intervalIntegrable_of_Icc (sub_nonneg.mpr ht.2))
+                  fun s (hs : s ∈ Set.Icc 0 (a - t)) => ⟨trivial, hs.1⟩).intervalIntegrable_of_Icc (sub_nonneg.mpr ht.2))
                 fun s hs => by
                   by_cases hs0 : s = 0
                   · simp [hs0]
@@ -976,7 +976,7 @@ lemma hilbL_le_int_hilbK_deriv {a : ℝ} (ha : 0 ≤ a) :
               (hLHS_inner.intervalIntegrable_of_Icc hlen)
               (((continuousOn_hilbK_shift (k + 2) hd1).comp
                 (continuous_const.prodMk continuous_id).continuousOn
-                fun u hu => ⟨trivial, hu.1⟩).intervalIntegrable_of_Icc hlen)
+                fun u (hu : u ∈ Set.Icc 0 (a - t)) => ⟨trivial, hu.1⟩).intervalIntegrable_of_Icc hlen)
               fun u hu => by
                 by_cases hu0 : u = 0
                 · simp [hu0]
@@ -1021,7 +1021,7 @@ lemma tendsto_hilbL_zero_of_contDiff2 {a : ℝ} (ha : 0 ≤ a) {F : ℝ → ℝ}
                 IntervalIntegrable (fun s => hilbK s (k + 1) (fun x => deriv F (x + t))) volume 0 (a - t) :=
               fun k _ => ((continuousOn_hilbK_shift (k + 1) hd1).comp
                 (continuous_const.prodMk continuous_id).continuousOn
-                fun s hs => ⟨trivial, hs.1⟩).intervalIntegrable_of_Icc (sub_nonneg.mpr ht.2)
+                fun s (hs : s ∈ Set.Icc 0 (a - t)) => ⟨trivial, hs.1⟩).intervalIntegrable_of_Icc (sub_nonneg.mpr ht.2)
             have hsum_in : IntervalIntegrable
                 (fun s => ∑ k ∈ Finset.range N, hilbK s (k + 1) (fun x => deriv F (x + t)))
                 volume 0 (a - t) :=
@@ -1030,7 +1030,7 @@ lemma tendsto_hilbL_zero_of_contDiff2 {a : ℝ} (ha : 0 ≤ a) {F : ℝ → ℝ}
             rw [← intervalIntegral.integral_finsetSum hin]
             refine intervalIntegral.integral_mono_on (sub_nonneg.mpr ht.2) hsum_in
               (((continuousOn_hilbI_shift hd1).comp (continuous_const.prodMk continuous_id).continuousOn
-                fun s hs => ⟨trivial, hs.1⟩).intervalIntegrable_of_Icc (sub_nonneg.mpr ht.2))
+                fun s (hs : s ∈ Set.Icc 0 (a - t)) => ⟨trivial, hs.1⟩).intervalIntegrable_of_Icc (sub_nonneg.mpr ht.2))
               fun s hs => ?_
             rw [show ∑ k ∈ Finset.range N, hilbK s (k + 1) (fun x => deriv F (x + t)) =
                 ∑ r ∈ Finset.Icc 1 N, hilbK s r (fun x => deriv F (x + t)) from

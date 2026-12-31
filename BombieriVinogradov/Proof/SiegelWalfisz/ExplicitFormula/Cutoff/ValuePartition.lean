@@ -26,10 +26,10 @@ namespace BombieriVinogradov.SiegelWalfisz
 theorem unexcludedCriticalZeroValues_eq_retained_union_exceptional
     {N : Nat} [NeZero N] (chi : DirichletCharacter Complex N)
     (T : Real) (e : Option Complex)
-    (hIncluded : forall rho : Complex, (exceptionalZeroValues e : Set Complex) rho ->
-      (retainedCriticalZeroValues chi T none : Set Complex) rho) :
+    (hIncluded : forall rho : Complex, rho ∈ (exceptionalZeroValues e : Set Complex) ->
+      rho ∈ (retainedCriticalZeroValues chi T none : Set Complex)) :
     retainedCriticalZeroValues chi T none =
-      Union.union (retainedCriticalZeroValues chi T e) (exceptionalZeroValues e) := by
+      retainedCriticalZeroValues chi T e ∪ exceptionalZeroValues e := by
   classical
   apply Finset.ext
   intro rho

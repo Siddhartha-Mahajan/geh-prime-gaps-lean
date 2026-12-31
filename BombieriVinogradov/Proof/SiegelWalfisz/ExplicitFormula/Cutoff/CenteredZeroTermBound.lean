@@ -26,8 +26,8 @@ theorem norm_centeredZeroTerm_of_mem_cutoffDifference_le
     {exceptional : Option Complex}
     {p : SymmetricCompletedZeroIndex chi}
     (hp :
-      (retainedCriticalZeroCutoffDifference chi T Tprime exceptional :
-        Set (SymmetricCompletedZeroIndex chi)) p) :
+      p ∈ (retainedCriticalZeroCutoffDifference chi T Tprime exceptional :
+        Set (SymmetricCompletedZeroIndex chi))) :
     norm
         (((x : Complex) ^ symmetricCompletedZeroValue p - 1) /
           symmetricCompletedZeroValue p) <=

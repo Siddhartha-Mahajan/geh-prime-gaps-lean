@@ -34,8 +34,8 @@ theorem sum_explicitFormulaResidueCandidateValues
           Finset.sum (exceptionalZeroValues exceptional) f) := by
   classical
   have hZeroNotUnion : Not (Membership.mem
-      (Union.union (retainedCriticalZeroValues chi T exceptional)
-        (exceptionalZeroValues exceptional)) 0) := by
+      (retainedCriticalZeroValues chi T exceptional ∪
+        exceptionalZeroValues exceptional) 0) := by
     intro hZero
     exact Or.elim (Finset.mem_union.mp hZero)
       (fun hRetained =>

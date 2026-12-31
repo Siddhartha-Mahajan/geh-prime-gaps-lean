@@ -558,12 +558,12 @@ theorem tendsto_sum_inv_prime_rpow {a b : ℝ} (ha : 0 < a) (hab : a ≤ b) :
     fun t ht => (hasDerivAt_inv_mul_log (lt_of_lt_of_le hxa_gt1 ht.1)).deriv
   have hcont_g : ContinuousOn (fun t : ℝ => 1 / (t ^ 2 * Real.log t) + 1 / (t ^ 2 * (Real.log t) ^ 2))
       (Set.Icc (x ^ a) (x ^ b)) :=
-    (continuousOn_const.div ((continuousOn_id.pow 2).mul (Real.continuousOn_log.mono fun t ht => by
-      change t ≠ 0; linarith [ht.1])) fun t ht =>
+    (continuousOn_const.div ((continuousOn_id.pow 2).mul (Real.continuousOn_log.mono fun t (ht : t ∈ Set.Icc (x ^ a) (x ^ b)) => by
+      change t ≠ 0; linarith [ht.1])) fun t (ht : t ∈ Set.Icc (x ^ a) (x ^ b)) =>
         mul_ne_zero (pow_ne_zero 2 (show t ≠ 0 by linarith [ht.1]))
           (ne_of_gt (Real.log_pos (lt_of_lt_of_le hxa_gt1 ht.1)))).add
-    (continuousOn_const.div ((continuousOn_id.pow 2).mul ((Real.continuousOn_log.mono fun t ht => by
-      change t ≠ 0; linarith [ht.1]).pow 2)) fun t ht =>
+    (continuousOn_const.div ((continuousOn_id.pow 2).mul ((Real.continuousOn_log.mono fun t (ht : t ∈ Set.Icc (x ^ a) (x ^ b)) => by
+      change t ≠ 0; linarith [ht.1]).pow 2)) fun t (ht : t ∈ Set.Icc (x ^ a) (x ^ b)) =>
         mul_ne_zero (pow_ne_zero 2 (show t ≠ 0 by linarith [ht.1]))
           (pow_ne_zero 2 (ne_of_gt (Real.log_pos (lt_of_lt_of_le hxa_gt1 ht.1)))))
   have hcont_f' : ContinuousOn (deriv (fun s => (1 : ℝ) / (s * Real.log s))) (Set.Icc (x ^ a) (x ^ b)) :=

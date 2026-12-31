@@ -11,6 +11,7 @@ public import Mathlib.Analysis.SpecialFunctions.Integrals.Basic
 public import Mathlib.Analysis.SpecialFunctions.Pow.Asymptotics
 public import Mathlib.MeasureTheory.Integral.IntervalIntegral.FundThmCalculus
 public import Mathlib.MeasureTheory.Constructions.Pi
+public import Mathlib.MeasureTheory.Integral.Pi
 
 /-!
 # Prime ordered-simplex asymptotics (Polymath8b §4.5 Step 5)
@@ -73,7 +74,7 @@ private lemma gridPt_le_one {ε : ℝ} (hε1 : ε < 1) {N : ℕ} (hN : 0 < N) {j
   (gridPt_mono hε1 hj).trans_eq (gridPt_self ε hN)
 
 /-- The `m`-dimensional half-open grid cube `∏ i, (gridPt (α i), gridPt (α i + 1)]`. -/
-private def gridCube (ε : ℝ) (N m : ℕ) (α : Fin m → Fin N) : Set (Fin m → ℝ) :=
+private noncomputable def gridCube (ε : ℝ) (N m : ℕ) (α : Fin m → Fin N) : Set (Fin m → ℝ) :=
   Set.univ.pi fun i => Set.Ioc (gridPt ε N (α i).val) (gridPt ε N ((α i).val + 1))
 
 /-- Mass of a grid cube under the measure `∏ t_i⁻¹ dt_i`. -/
@@ -818,7 +819,7 @@ theorem tendsto_prime_simplex_inv_sum {ε : ℝ} (hε : 0 < ε) (hε1 : ε < 1) 
                     (Filter.eventually_of_mem (self_mem_ae_restrict (MeasurableSet.univ_pi fun _ => measurableSet_Ioc))
                       fun t ht => mul_nonneg hM_pos.le (inv_nonneg.mpr (Finset.prod_nonneg fun i _ =>
                         (lt_of_lt_of_le hε (hcube_sub_K hN_gt1 α ht i (Set.mem_univ i)).1).le)))
-                    Set.inter_subset_right.eventuallyLE
+                    Set.inter_subset_right.eventuallySubset
               _ = M * gridCubeMass ε N m α := by
                   rw [MeasureTheory.integral_const_mul, integral_gridCube_inv_prod hε hε1 N m α]
         _ = M * ∑ α ∈ bdryCubes, gridCubeMass ε N m α := (Finset.mul_sum _ _ _).symm

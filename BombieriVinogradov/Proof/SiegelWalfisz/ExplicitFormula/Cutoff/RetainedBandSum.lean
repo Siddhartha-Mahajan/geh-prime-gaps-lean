@@ -53,8 +53,8 @@ theorem sum_retainedCriticalZeroBands_eq
       intro p hp
       apply Finset.mem_range.mpr
       have hpSet :
-          (retainedCriticalZeroIndices chi T exceptional :
-            Set (SymmetricCompletedZeroIndex chi)) p := hp
+          p ∈ (retainedCriticalZeroIndices chi T exceptional :
+            Set (SymmetricCompletedZeroIndex chi)) := hp
       exact retainedCriticalZeroBandIndex_lt_ceil hT hpSet
 
 end BombieriVinogradov.SiegelWalfisz

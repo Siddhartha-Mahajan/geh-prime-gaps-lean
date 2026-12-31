@@ -19,13 +19,13 @@ namespace BombieriVinogradov.SiegelWalfisz
 
 theorem mem_optimizedHorizontalStrip_bounds
     {x : Nat} (hx : 2 < x) {u : Real}
-    (hu : Set.uIcc (-(1 : Real) / 2) (optimizedPerronLine x) u) :
+    (hu : u ∈ Set.uIcc (-(1 : Real) / 2) (optimizedPerronLine x)) :
     And (-(1 : Real) / 2 <= u) (u <= 2) := by
   have hLineLower :
       -(1 : Real) / 2 <= optimizedPerronLine x := by
     linarith [optimizedPerronLine_gt_one hx]
   have huBounds :
-      Set.Icc (-(1 : Real) / 2) (optimizedPerronLine x) u := by
+      u ∈ Set.Icc (-(1 : Real) / 2) (optimizedPerronLine x) := by
     simpa [Set.uIcc_of_le hLineLower] using hu
   exact And.intro huBounds.1
     (huBounds.2.trans (optimizedPerronLine_le_two hx))

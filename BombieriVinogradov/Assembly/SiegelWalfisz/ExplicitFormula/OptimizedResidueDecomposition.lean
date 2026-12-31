@@ -43,11 +43,11 @@ theorem centeredRegularizedContourResidueSum_eq_decomposed_optimized
           centeredExceptionalResidueSum chi x exceptional) := by
   let z := explicitFormulaContourLowerLeft ((1 : Real) / 2) T
   let w := explicitFormulaContourUpperRight (optimizedPerronLine x) T
-  have hZero : Not ((RectangleBorder z w) 0) := by
+  have hZero : Not (0 ∈ RectangleBorder z w) := by
     simpa [z, w] using
       zero_not_mem_optimizedExplicitFormulaContourBorder hx hT
   have hBorderNonzero : forall p : Complex,
-      (RectangleBorder z w) p -> Ne (chi.LFunction p) 0 := by
+      p ∈ RectangleBorder z w -> Ne (chi.LFunction p) 0 := by
     intro p hp
     exact LFunction_ne_zero_on_optimizedExplicitFormulaContourBorder
       hchi hPrimitive hx hTop hBottom p (by simpa [z, w] using hp)

@@ -23,8 +23,8 @@ namespace BombieriVinogradov.SiegelWalfisz
 part. -/
 theorem norm_perronLeftArc_integrand_le
     {y c T theta : Real} (hy1 : 1 < y) (hc : 0 < c) (hT : 0 < T)
-    (htheta : Set.uIcc (perronRightArcAngle c T)
-      (2 * Real.pi - perronRightArcAngle c T) theta) :
+    (htheta : theta ∈ Set.uIcc (perronRightArcAngle c T)
+      (2 * Real.pi - perronRightArcAngle c T)) :
     norm ((perronLeftArc c T theta * Complex.I) *
       perronKernelIntegrand y (perronLeftArc c T theta)) <= y ^ c := by
   have hy : 0 < y := lt_trans Real.zero_lt_one hy1

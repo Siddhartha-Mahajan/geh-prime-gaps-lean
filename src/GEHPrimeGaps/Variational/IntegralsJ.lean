@@ -603,14 +603,15 @@ private lemma funcJ_eq_six_half :
       show ∀ x : ℝ, {y : ℝ | x = y} = {x} from fun x => by ext y; simp [eq_comm],
       Real.volume_singleton, lintegral_zero]
   have hae : (Txy ∪ Tyx : Set (ℝ × ℝ)) =ᵐ[volume] T := by
-    refine Filter.EventuallyEq.symm (ae_eq_set.mpr ⟨?_, ?_⟩)
+    refine Filter.EventuallyEqSet.symm (ae_eq_set.mpr ⟨?_, ?_⟩)
     · refine measure_mono_null ?_ hdiag
       rintro ⟨x, y⟩ ⟨hp, hnot⟩
       by_contra hne
       rcases lt_or_gt_of_ne hne with h | h
       · exact hnot (Or.inr ⟨hp, h⟩)
       · exact hnot (Or.inl ⟨hp, h⟩)
-    · rw [sdiff_eq_empty.mpr (union_subset (fun _ h => h.1) (fun _ h => h.1)), measure_empty]
+    · rw [sdiff_eq_empty.mpr (union_subset (s := Txy) (t := Tyx) (r := T)
+        (fun _ h => h.1) (fun _ h => h.1)), measure_empty]
   have hswap : ∫ p in Tyx, g p = ∫ p in Txy, g p := by
     have hpre : (MeasurableEquiv.prodComm (α := ℝ) (β := ℝ)) ⁻¹' Txy = Tyx := by
       ext ⟨x, y⟩
@@ -631,7 +632,7 @@ private lemma funcJ_eq_six_half :
         Prod.swap_prod_mk, marginalZ_symm]
   have hJ_half : funcJ F_witness = 6 * ∫ p in Txy, g p := by
     unfold funcJ
-    rw [← hT_eq, ← setIntegral_congr_set hae, setIntegral_union (by
+    rw [← hT_eq, ← setIntegral_congr_set hae, setIntegral_union (s := Txy) (t := Tyx) (by
         rw [disjoint_left]; rintro p h1 h2; linarith [h1.2, h2.2]) hmTyx
       ((integrable_indicator_iff hmT).mp hgi |>.mono_set (fun _ h => h.1))
       ((integrable_indicator_iff hmT).mp hgi |>.mono_set (fun _ h => h.1)), hswap]
@@ -661,7 +662,7 @@ private lemma funcJ_eq_six_half :
       intro x hx
       have h0 : ∀ y ∉ Ioo (0 : ℝ) (min x (3 / 4 - x)), Txy.indicator g (x, y) = 0 := by
         intro y hy
-        exact indicator_of_notMem (fun hm => hy ⟨hm.1.2.1, lt_min hm.2 hm.1.2.2⟩) _
+        exact indicator_of_notMem (fun (hm : (x, y) ∈ Txy) => hy ⟨hm.1.2.1, lt_min hm.2 hm.1.2.2⟩) _
       rw [← setIntegral_eq_integral_of_forall_compl_eq_zero h0,
         Measure.restrict_congr_set Ioo_ae_eq_Ioc,
         ← intervalIntegral.integral_of_le (le_min hx.1.le (by linarith [hx.2]))]

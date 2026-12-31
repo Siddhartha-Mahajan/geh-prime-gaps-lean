@@ -47,8 +47,8 @@ theorem norm_one_div_retainedCriticalZeroBand_zero_le
     {exceptional : Option Complex}
     (hChoice : IsExceptionalZeroChoice c chi exceptional)
     {T : Real} {p : SymmetricCompletedZeroIndex chi}
-    (hp : (retainedCriticalZeroBand chi T exceptional 0 :
-      Set (SymmetricCompletedZeroIndex chi)) p) :
+    (hp : p ∈ (retainedCriticalZeroBand chi T exceptional 0 :
+      Set (SymmetricCompletedZeroIndex chi))) :
     norm (1 / symmetricCompletedZeroValue p) <=
       (Real.log N + Real.log 3) / c := by
   have hBand := (mem_retainedCriticalZeroBand_iff).mp hp

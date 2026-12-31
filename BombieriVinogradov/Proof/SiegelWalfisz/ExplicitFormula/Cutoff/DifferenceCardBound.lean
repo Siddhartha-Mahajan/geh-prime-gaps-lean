@@ -52,10 +52,10 @@ theorem exists_card_retainedCriticalZeroCutoffDifference_le :
     dsimp [combined]
     exact hPosFinite.union hNegFinite
   have hDifferenceSubset :
-      forall p, (diff : Set (SymmetricCompletedZeroIndex chi)) p ->
-        combined p := by
+      forall p, p ∈ (diff : Set (SymmetricCompletedZeroIndex chi)) ->
+        p ∈ combined := by
     intro p hp
-    change Or (pos p) (neg p)
+    change Or (p ∈ pos) (p ∈ neg)
     simpa [diff, pos, neg] using
       mem_zeroHeightWindow_or_neg_of_mem_cutoffDifference hTop hp
   have hDifferenceNcard :

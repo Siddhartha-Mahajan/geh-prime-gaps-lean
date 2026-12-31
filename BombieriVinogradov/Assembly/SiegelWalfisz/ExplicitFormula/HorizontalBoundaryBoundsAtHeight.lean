@@ -45,7 +45,7 @@ theorem centeredHorizontalBoundary_bounds_of_LFunction_data
           (B * (4 * (x : Real) / abs (-T)) *
             abs ((-(1 : Real) / 2) - optimizedPerronLine x))) := by
   have hTopPoint : forall u : Real,
-      Set.uIcc (-(1 : Real) / 2) (optimizedPerronLine x) u ->
+      u ∈ Set.uIcc (-(1 : Real) / 2) (optimizedPerronLine x) ->
         And (Ne (chi.LFunction
           ((u : Complex) + (T : Complex) * Complex.I)) 0)
           (norm (logDeriv chi.LFunction
@@ -55,7 +55,7 @@ theorem centeredHorizontalBoundary_bounds_of_LFunction_data
     exact hTop (by simp) (by simpa using huBounds.1)
       (by simpa using huBounds.2)
   have hBottomPoint : forall u : Real,
-      Set.uIcc (optimizedPerronLine x) (-(1 : Real) / 2) u ->
+      u ∈ Set.uIcc (optimizedPerronLine x) (-(1 : Real) / 2) ->
         And (Ne (chi.LFunction
           ((u : Complex) + ((-T : Real) : Complex) * Complex.I)) 0)
           (norm (logDeriv chi.LFunction

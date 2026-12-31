@@ -49,10 +49,10 @@ theorem card_retainedCriticalZeroBand_le_two_windows
     exact hPosFinite.union hNegFinite
   have hSubset :
       forall p,
-        (band : Set (SymmetricCompletedZeroIndex chi)) p ->
-          combined p := by
+        p ∈ (band : Set (SymmetricCompletedZeroIndex chi)) ->
+          p ∈ combined := by
     intro p hp
-    change Or (pos p) (neg p)
+    change Or (p ∈ pos) (p ∈ neg)
     simpa [band, pos, neg] using
       mem_pos_or_neg_zeroHeightWindow_of_mem_retainedCriticalZeroBand hp
   have hBandNcard :

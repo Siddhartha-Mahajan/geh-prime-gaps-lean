@@ -1,6 +1,7 @@
 module
 
 public import BombieriVinogradov.Proof.SiegelWalfisz.SiegelProduct.Cauchy.CharacterBlockSeries
+public import Mathlib.Analysis.Analytic.Uniqueness
 
 @[expose] public section
 

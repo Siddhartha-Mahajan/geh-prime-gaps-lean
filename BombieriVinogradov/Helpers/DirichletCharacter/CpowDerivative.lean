@@ -21,8 +21,7 @@ namespace BombieriVinogradov
 /-- The Abel weight is differentiable at every real point at least one. -/
 theorem differentiableAt_ofReal_cpow_neg {s : ℂ} (hs : 0 < s.re) {t : ℝ}
     (ht : t ∈ Ici 1) : DifferentiableAt ℝ (fun x : ℝ => (x : ℂ) ^ (-s)) t := by
-  exact differentiableAt_id.ofReal_cpow_const (zero_lt_one.trans_le ht).ne'
-    (neg_ne_zero.mpr (Complex.ne_zero_of_re_pos hs))
+  exact differentiableAt_id.ofReal_cpow_const (-s) (zero_lt_one.trans_le ht).ne'
 
 /-- The derivative of the Abel weight is locally integrable on `[1, infinity)`. -/
 theorem locallyIntegrableOn_deriv_ofReal_cpow_neg {s : ℂ} (hs : 0 < s.re) :

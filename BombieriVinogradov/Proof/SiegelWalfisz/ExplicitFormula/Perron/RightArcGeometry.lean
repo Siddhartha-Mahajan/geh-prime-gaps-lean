@@ -90,8 +90,8 @@ theorem perronRightArc_neg_angle
 /-- Every point of the right arc has real part at least `c`. -/
 theorem perronRightArc_re_ge
     {c T theta : Real} (hc : 0 < c) (hT : 0 < T)
-    (htheta : Set.uIcc (-perronRightArcAngle c T)
-      (perronRightArcAngle c T) theta) :
+    (htheta : theta ∈ Set.uIcc (-perronRightArcAngle c T)
+      (perronRightArcAngle c T)) :
     c <= (perronRightArc c T theta).re := by
   have hAnglePos : 0 < perronRightArcAngle c T := by
     rw [perronRightArcAngle]

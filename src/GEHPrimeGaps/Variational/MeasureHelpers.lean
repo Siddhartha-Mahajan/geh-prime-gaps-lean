@@ -373,7 +373,7 @@ lemma funcI_eq_six_R_xyz :
       ⟨a, b, c, d⟩) | ⟨a, b, c, d⟩) | ⟨a, b, c, d⟩) <;>
       exact ⟨by linarith, by linarith, by linarith, by linarith⟩
   have hae_eq : (S1 ∪ S2 ∪ S3 ∪ S4 ∪ S5 ∪ S6 : Set (ℝ × ℝ × ℝ)) =ᵐ[volume] simplex3 := by
-    refine Filter.EventuallyEq.symm (ae_eq_set.mpr ⟨?_, ?_⟩)
+    refine Filter.EventuallyEqSet.symm (ae_eq_set.mpr ⟨?_, ?_⟩)
     · have hnull : (volume : Measure (ℝ × ℝ × ℝ))
           ({p | p.1 = 0} ∪ {p | p.2.1 = 0} ∪ {p | p.2.2 = 0} ∪
            {p | p.1 = p.2.1} ∪ {p | p.1 = p.2.2} ∪ {p | p.2.1 = p.2.2} ∪

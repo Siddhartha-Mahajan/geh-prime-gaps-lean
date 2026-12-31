@@ -12,6 +12,7 @@ public import PrimeNumberTheoremAnd.Mathlib.NumberTheory.LSeries.RiemannZeta
 public import PrimeNumberTheoremAnd.Mathlib.NumberTheory.LSeries.RiemannZetaAbelKernel
 public import PrimeNumberTheoremAnd.Mathlib.NumberTheory.LSeries.RiemannZetaPartialSum
 public import PrimeNumberTheoremAnd.Mathlib.MeasureTheory.Integral.IntegrableOn
+public import Mathlib.Analysis.Analytic.Uniqueness
 
 /-!
 # Abel-summation continuation of the Riemann zeta function

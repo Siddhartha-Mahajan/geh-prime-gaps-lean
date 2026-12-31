@@ -50,8 +50,8 @@ theorem centeredRegularizedContourResidueSum_eq_decomposed
       (RectangleBorder (explicitFormulaContourLowerLeft U T)
         (explicitFormulaContourUpperRight c T))
       {rho | meromorphicOrderAt (explicitFormulaIntegrand chi 1) rho < 0})
-    (hzero : Not ((RectangleBorder (explicitFormulaContourLowerLeft U T)
-      (explicitFormulaContourUpperRight c T)) 0)) :
+    (hzero : Not (0 ∈ RectangleBorder (explicitFormulaContourLowerLeft U T)
+      (explicitFormulaContourUpperRight c T))) :
     centeredRegularizedContourResidueSum chi x U c T =
       -(lFunctionOriginMultiplicity chi : Complex) *
           Complex.log (x : Complex) +

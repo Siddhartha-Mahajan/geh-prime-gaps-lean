@@ -1260,7 +1260,7 @@ theorem ZetaBoxEval {SmoothingF : ℝ → ℝ}
   obtain ⟨C, hC⟩ := this
   use C
   have εpos : ∀ᶠ (ε : ℝ) in nhdsWithin 0 (Ioi 0), ε > 0 :=
-    eventually_mem_of_tendsto_nhdsWithin fun ⦃U⦄ hU ↦ hU
+    eventually_mem_nhdsWithin
   filter_upwards [hC, εpos] with ε hC εpos
   rw[id_eq, norm_of_nonneg (le_of_lt εpos)] at hC
   intro X Xnne

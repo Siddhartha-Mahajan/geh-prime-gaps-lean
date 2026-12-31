@@ -70,7 +70,7 @@ theorem symmetricCompletedZeroValue_re_mem_Ioo
     {N : Nat} [NeZero N] {chi : DirichletCharacter Complex N}
     (hchi : Ne chi 1) (hPrimitive : DirichletCharacter.IsPrimitive chi)
     (p : SymmetricCompletedZeroIndex chi) :
-    Set.Ioo 0 1 (symmetricCompletedZeroValue p).re := by
+    (symmetricCompletedZeroValue p).re ∈ Set.Ioo 0 1 := by
   let rho : Complex := symmetricCompletedZeroValue p
   have hZero : symmetricCompletedLFunction chi rho = 0 :=
     symmetricCompletedZeroValue_apply_eq_zero hchi p

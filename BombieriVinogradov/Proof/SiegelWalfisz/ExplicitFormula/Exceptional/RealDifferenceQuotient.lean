@@ -27,11 +27,11 @@ theorem rpow_sub_one_div_le_quarterPower_mul_log
     (x ^ delta - 1) / delta <= x ^ (1 / 4 : Real) * Real.log x := by
   have hxPos : 0 < x := zero_lt_one.trans_le hx
   have hlogNonneg : 0 <= Real.log x := Real.log_nonneg hx
-  have hderiv (t : Real) (ht : (Set.Icc 0 delta) t) :
+  have hderiv (t : Real) (ht : t ∈ Set.Icc 0 delta) :
       HasDerivWithinAt (fun u : Real => x ^ u)
         (Real.log x * x ^ t) (Set.Icc 0 delta) t := by
     simpa using ((hasDerivAt_id t).const_rpow hxPos).hasDerivWithinAt
-  have hbound (t : Real) (ht : (Set.Icc 0 delta) t) :
+  have hbound (t : Real) (ht : t ∈ Set.Icc 0 delta) :
       norm (Real.log x * x ^ t) <= x ^ (1 / 4 : Real) * Real.log x := by
     have hpow : x ^ t <= x ^ (1 / 4 : Real) :=
       Real.rpow_le_rpow_of_exponent_le hx (ht.2.trans hdeltaUpper)

@@ -25,8 +25,8 @@ def perronLeftArc (c T theta : Real) : Complex :=
 /-- Every point of the left arc has real part at most `c`. -/
 theorem perronLeftArc_re_le
     {c T theta : Real} (hc : 0 < c) (hT : 0 < T)
-    (htheta : Set.uIcc (perronRightArcAngle c T)
-      (2 * Real.pi - perronRightArcAngle c T) theta) :
+    (htheta : theta ∈ Set.uIcc (perronRightArcAngle c T)
+      (2 * Real.pi - perronRightArcAngle c T)) :
     (perronLeftArc c T theta).re <= c := by
   have hAnglePos : 0 < perronRightArcAngle c T := by
     rw [perronRightArcAngle]

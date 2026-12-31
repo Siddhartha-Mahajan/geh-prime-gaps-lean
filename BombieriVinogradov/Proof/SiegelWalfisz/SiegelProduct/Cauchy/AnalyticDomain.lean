@@ -18,7 +18,7 @@ open Metric Set
 namespace BombieriVinogradov.SiegelWalfisz
 
 /-- A fixed open disk strictly containing the source Cauchy circle. -/
-def siegelAnalyticDomain : Set ℂ := ball 2 (7 / 4 : ℝ)
+noncomputable def siegelAnalyticDomain : Set ℂ := ball 2 (7 / 4 : ℝ)
 
 theorem siegelCauchyCircle_subset_analyticDomain :
     siegelCauchyCircle ⊆ siegelAnalyticDomain := by

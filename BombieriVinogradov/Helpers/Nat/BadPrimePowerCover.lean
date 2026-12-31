@@ -22,7 +22,7 @@ namespace BombieriVinogradov
 theorem exists_primeFactor_pow_with_log_bound
     {N n x : Nat} (hN : Ne N 0) (hn : n <= x)
     (hBad : Not (Nat.Coprime n N)) (hPrimePow : IsPrimePow n) :
-    exists p k : Nat, And ((N.primeFactors : Set Nat) p)
+    exists p k : Nat, And (p ∈ (N.primeFactors : Set Nat))
       (And (0 < k) (And (k <= Nat.log 2 x) (n = p ^ k))) := by
   have hWitness := (isPrimePow_nat_iff_bounded_log n).mp hPrimePow
   let k : Nat := hWitness.choose
@@ -43,7 +43,7 @@ theorem exists_primeFactor_pow_with_log_bound
         rw [hPower]
         exact hPowerCoprime
       exact False.elim (hBad hNCoprime)
-  have hpMem : (N.primeFactors : Set Nat) p :=
+  have hpMem : p ∈ (N.primeFactors : Set Nat) :=
     Nat.mem_primeFactors.mpr (And.intro hPrime (And.intro hDiv hN))
   have hLogMono : Nat.log 2 n <= Nat.log 2 x := Nat.log_mono_right hn
   exact Exists.intro p (Exists.intro k

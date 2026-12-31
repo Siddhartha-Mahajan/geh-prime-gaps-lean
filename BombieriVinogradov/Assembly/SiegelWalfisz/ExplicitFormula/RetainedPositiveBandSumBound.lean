@@ -57,8 +57,8 @@ theorem exists_sum_norm_one_div_retainedCriticalZeroBand_le :
     (by
       intro p hp
       have hpBand :
-          (retainedCriticalZeroBand chi T exceptional k :
-            Set (SymmetricCompletedZeroIndex chi)) p := hp
+          p ∈ (retainedCriticalZeroBand chi T exceptional k :
+            Set (SymmetricCompletedZeroIndex chi)) := hp
       exact norm_one_div_retainedCriticalZeroBand_le_one_div hk hpBand)
   have hSum :
       Finset.sum band (fun p => norm (1 / symmetricCompletedZeroValue p)) <=

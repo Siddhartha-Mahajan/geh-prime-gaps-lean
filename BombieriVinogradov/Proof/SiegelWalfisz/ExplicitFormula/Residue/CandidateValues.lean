@@ -24,8 +24,8 @@ def explicitFormulaResidueCandidateValues {N : Nat} [NeZero N]
     (chi : DirichletCharacter Complex N) (T : Real)
     (exceptional : Option Complex) : Finset Complex :=
   insert 0
-    (Union.union (retainedCriticalZeroValues chi T exceptional)
-      (exceptionalZeroValues exceptional))
+    (retainedCriticalZeroValues chi T exceptional ∪
+      exceptionalZeroValues exceptional)
 
 /-- Membership in the residue candidate set splits into the origin, a retained
 critical zero, or an exceptional-pair value. -/

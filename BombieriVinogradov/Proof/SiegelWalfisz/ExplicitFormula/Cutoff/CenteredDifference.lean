@@ -53,12 +53,12 @@ theorem centeredTruncatedCriticalZeroSum_sub_eq_sum_cutoffDifference
     rw [Finset.mem_sdiff]
     change
       And
-          ((retainedCriticalZeroIndices chi Tprime exceptional :
-            Set (SymmetricCompletedZeroIndex chi)) p)
-          (Not ((retainedCriticalZeroIndices chi T exceptional :
-            Set (SymmetricCompletedZeroIndex chi)) p)) <->
-        (retainedCriticalZeroCutoffDifference chi T Tprime exceptional :
-          Set (SymmetricCompletedZeroIndex chi)) p
+          (p ∈ (retainedCriticalZeroIndices chi Tprime exceptional :
+            Set (SymmetricCompletedZeroIndex chi)))
+          (Not (p ∈ (retainedCriticalZeroIndices chi T exceptional :
+            Set (SymmetricCompletedZeroIndex chi)))) <->
+        p ∈ (retainedCriticalZeroCutoffDifference chi T Tprime exceptional :
+          Set (SymmetricCompletedZeroIndex chi))
     exact mem_retainedCriticalZeroCutoffDifference_iff.symm
   have hDifferenceSum
       (f : SymmetricCompletedZeroIndex chi -> Complex) :

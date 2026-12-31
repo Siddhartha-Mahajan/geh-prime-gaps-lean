@@ -37,8 +37,8 @@ theorem norm_perronRightArc_integrand
 theorem norm_perronRightArc_integrand_le
     {y c T theta : Real} (hy : 0 < y) (hy1 : y < 1)
     (hc : 0 < c) (hT : 0 < T)
-    (htheta : Set.uIcc (-perronRightArcAngle c T)
-      (perronRightArcAngle c T) theta) :
+    (htheta : theta ∈ Set.uIcc (-perronRightArcAngle c T)
+      (perronRightArcAngle c T)) :
     norm ((perronRightArc c T theta * Complex.I) *
       perronKernelIntegrand y (perronRightArc c T theta)) <= y ^ c := by
   rw [norm_perronRightArc_integrand hy hc]

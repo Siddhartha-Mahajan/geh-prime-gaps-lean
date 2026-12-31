@@ -3,8 +3,7 @@ Copyright (c) 2026 Siddhartha Mahajan
 
 This project is licensed under the Apache License, Version 2.0 (see LICENSE).
 
-It depends on Mathlib and on PrimeNumberTheoremAnd (Apache-2.0,
-https://github.com/AxiomMath/PrimeNumberTheoremAnd).
+It depends on Mathlib (Apache-2.0).
 
 This product includes software copied from the following Apache-2.0 projects, modified as
 described in VENDORED.md:
@@ -18,3 +17,7 @@ described in VENDORED.md:
   PrimeNumberTheoremAnd, fork https://github.com/kimihiro64/PrimeNumberTheoremAnd, commit
   0f15a38c619298b5cd786d39a84dd4bb8997324c: the files Robin1984/Vendor/RiemannXiDivisorZeros.lean
   and Robin1984/Vendor/ShiftZeroBound.lean.
+
+  PrimeNumberTheoremAnd (https://github.com/AlexKontorovich/PrimeNumberTheoremAnd), through the
+  fork https://github.com/AxiomMath/PrimeNumberTheoremAnd, commit
+  d71f7b41560c1487cc6b9fbbe6914b55fd8aac13: the directory PrimeNumberTheoremAnd/.

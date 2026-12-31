@@ -1,0 +1,166 @@
+# yaml-language-server: $schema=https://raw.githubusercontent.com/mathlib-initiative/formalization.yaml/main/schema/formalization.schema.json
+version: "v0.4"
+project:
+  name: "Prime gaps at most 6 under the generalized Elliott–Halberstam conjecture"
+  description: >-
+    A Lean 4 proof of Theorem 1.4 (xii) of D. H. J. Polymath, "Variants of the Selberg sieve, and
+    bounded intervals containing many primes" (2014): the generalized Elliott–Halberstam
+    conjecture GEH[theta] for all 0 < theta < 1 (Claim 2.6 of the paper) implies
+    liminf (p_{n+1} - p_n) <= 6. It is obtained from DHL[3, 2] (Theorem 3.2 (xii)): every
+    admissible set of at least three shifts has infinitely many translates containing two
+    primes. The result is conditional: the conjecture is a hypothesis and is not proved. The
+    proof follows the paper: the epsilon-enlarged sieve criterion (Theorem 3.14), the
+    variational bound of Theorem 3.15 for k = 3 and epsilon = 1/4, the asymptotics of Theorems
+    3.5 and 3.6 (ii) with Lemma 4.1 and Proposition 4.2, and Proposition 2.7 (GEH implies EH).
+    The Siegel–Walfisz theorem, which the argument needs unconditionally, is taken from Jonas
+    Whidden's formalization of the Bombieri–Vinogradov theorem, copied into the repository. The
+    proof uses only the axioms propext, Classical.choice and Quot.sound.
+  authors:
+    - "Siddhartha Mahajan"
+  license: "Apache-2.0"
+  responsible_maintainers:
+    - "Siddhartha Mahajan"
+classification:
+  arxiv:
+    - "math.NT"
+  msc2020:
+    - "11N05"
+    - "11N35"
+    - "11N36"
+sources:
+  - title: "Variants of the Selberg sieve, and bounded intervals containing many primes"
+    authors:
+      - "D. H. J. Polymath"
+    id: "https://arxiv.org/abs/1407.4897"
+    type: "article"
+    location: "Theorem 1.4 (xii); Theorem 3.2 (xii); Claim 2.6; Proposition 2.7; Theorems 3.5, 3.6 (ii), 3.14, 3.15; Lemma 3.4; Lemma 4.1; Proposition 4.2"
+    relationship: "formalizes"
+    note: >-
+      Research in the Mathematical Sciences 1:12 (2014). Formalizes Theorem 1.4 (xii) and
+      Theorem 3.2 (xii) under the generalized Elliott–Halberstam conjecture. The other parts of
+      Theorems 1.4 and 3.2 are not formalized here.
+related_formalizations:
+  - id: "https://github.com/kimihiro64/bombieri-vinogradov/tree/7a1748306e026825ed6a5555516cc2f28989b2ac"
+    relationship: "builds-on"
+    note: >-
+      The part of this formalization needed for the Siegel–Walfisz theorem for Dirichlet
+      characters is copied into `BombieriVinogradov/` (Apache-2.0), with the changes listed in
+      `VENDORED.md`. Three files of `kimihiro64/Robin1984` and two of
+      `kimihiro64/PrimeNumberTheoremAnd` that it imports are copied into `Robin1984/`.
+  - id: "https://github.com/AxiomMath/PrimeNumberTheoremAnd/tree/d71f7b41560c1487cc6b9fbbe6914b55fd8aac13"
+    relationship: "builds-on"
+    note: >-
+      The 82 modules that the Siegel–Walfisz proof imports are copied into
+      `PrimeNumberTheoremAnd/` (Apache-2.0), without their blueprint annotations and with the
+      proof repairs listed in `VENDORED.md`.
+status:
+  scope: >-
+    Proves, with the generalized Elliott–Halberstam conjecture as hypothesis, that admissible
+    sets of at least three shifts have infinitely many translates containing two primes, and
+    that p_{n+1} - p_n <= 6 for arbitrarily large n. Does not prove the conjecture, any other
+    part of Polymath8b Theorem 1.4, or the parity-problem statement that 6 cannot be improved
+    by these methods.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms:
+    - "propext"
+    - "Classical.choice"
+    - "Quot.sound"
+  main_results:
+    - declaration: "geh_implies_nth_prime_gap_le_6"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: "The generalized Elliott–Halberstam conjecture (hypothesis)"
+          source: "Variants of the Selberg sieve, and bounded intervals containing many primes (Claim 2.6)"
+    - declaration: "geh_implies_prime_gap_le_6"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: "The generalized Elliott–Halberstam conjecture (hypothesis)"
+          source: "Variants of the Selberg sieve, and bounded intervals containing many primes (Claim 2.6)"
+    - declaration: "geh_implies_two_primes_in_admissible_three_tuple"
+      file: "Solution.lean"
+      sorry_count: 0
+      axioms:
+        - "propext"
+        - "Classical.choice"
+        - "Quot.sound"
+      comparator_config: "comparator.json"
+      literature_dependencies:
+        - statement: "The generalized Elliott–Halberstam conjecture (hypothesis)"
+          source: "Variants of the Selberg sieve, and bounded intervals containing many primes (Claim 2.6)"
+automation:
+  methods:
+    - method: "agent"
+      framework: "Google Antigravity"
+      models:
+        - "Gemini"
+      notes: >-
+        Directed by Siddhartha Mahajan. Wrote the first version: the statements in
+        `Challenge.lean`, the variational certificate (Theorem 3.15), the combinatorial lemmas,
+        and drafts of the analytic files, several of which did not yet compile.
+    - method: "agent"
+      framework: "Claude Code"
+      models:
+        - "Claude Fable 5.2"
+      notes: >-
+        Directed by Siddhartha Mahajan. Designed the proof architecture after the first version
+        (the reduction to the named intermediate statements in `Sieve/Interfaces*.lean`), wrote
+        the assembly files, copied in the Siegel–Walfisz proof and the modules of
+        PrimeNumberTheoremAnd, briefed and checked the subagents below, and drafted the
+        repository documentation and metadata.
+    - method: "agent"
+      framework: "Claude Code"
+      models:
+        - "Claude Sonnet 5.6"
+      notes: >-
+        Subagents working from briefs written by the Claude Fable 5.2 session. Wrote or repaired
+        the individual analytic files under `src/GEHPrimeGaps/Sieve/` and
+        `src/GEHPrimeGaps/Reduction/TensorApprox.lean`, and repaired proofs for the moves from
+        Lean v4.33.0-rc1 to v4.38.0-rc2. Each delivery was accepted only after a build and an
+        axiom check.
+fidelity:
+  divergences: >-
+    The hypothesis is the Lean proposition `GeneralizedElliottHalberstam`, defined in
+    `Challenge.lean` as `GEHAt theta` for all 0 < theta < 1, where `GEHAt` is a transcription of
+    Claim 2.6. The conclusions are stated without liminf: as "for arbitrarily large n" or "for
+    infinitely many primes p". DHL[3, 2] is stated for admissible sets of at least three shifts.
+    Inside the proof the sieve asymptotics are organized differently from the paper (one lemma
+    for a weight with a level of distribution supported on integers with no small prime
+    factor), and only the case needed for DHL[3, 2] is carried to the end; this does not affect
+    the statements.
+review:
+  status: "self-assessed"
+  notes: >-
+    Conceived and directed by Siddhartha Mahajan. Checked before submission: a full `lake build`
+    of this commit under Lean v4.38.0-rc2, `#print axioms` for the three theorems reporting only
+    `[propext, Classical.choice, Quot.sound]`, `lake comparator --paranoid` (sandboxed; Lean's
+    kernel, leanchecker-paranoid, con-leche and con-ron accept), and module and line-limit
+    checks across all 781 Lean files. No human has reviewed the Lean proofs. The match between
+    `GEHAt` and Claim 2.6 of the paper was compared only by the AI tools named above and has not
+    been checked by a human.
+alignment:
+  statements:
+    - source: "Variants of the Selberg sieve, and bounded intervals containing many primes (Theorem 1.4 (xii))"
+      lean: "geh_implies_nth_prime_gap_le_6"
+      module: "Solution"
+      status: "Proved, conditional on the generalized Elliott–Halberstam conjecture"
+      note: "The same result is also stated as `geh_implies_prime_gap_le_6`."
+    - source: "Variants of the Selberg sieve, and bounded intervals containing many primes (Theorem 3.2 (xii))"
+      lean: "geh_implies_two_primes_in_admissible_three_tuple"
+      module: "Solution"
+      status: "Proved, conditional on the generalized Elliott–Halberstam conjecture"
+acknowledgements: >-
+  This work depends on Jonas Whidden's formalization of the Bombieri–Vinogradov theorem, on Alex
+  Kontorovich and Terence Tao's PrimeNumberTheoremAnd project, and on Mathlib.

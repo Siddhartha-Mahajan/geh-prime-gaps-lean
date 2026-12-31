@@ -13,15 +13,14 @@ theorem; nothing here proves it.
 
 ## Status (31 Dec 2026)
 
-`lake build` succeeds, with no `sorry` and no `native_decide`. `Solution.lean` proves the three
-theorems of `Challenge.lean`, each from `GeneralizedElliottHalberstam` alone, with only the axioms
-`propext`, `Classical.choice`, `Quot.sound`. Lean's comparator (tag `v4.33.0-rc1`, Lean kernel
-only, run locally on macOS without its sandbox and without nanoda/con-ron) accepts `Solution`
-against `Challenge`.
+On Lean `v4.38.0-rc2`, `lake build` succeeds, with no `sorry` and no `native_decide`.
+`Solution.lean` proves the three theorems of `Challenge.lean`, each from
+`GeneralizedElliottHalberstam` alone, with only the axioms `propext`, `Classical.choice`,
+`Quot.sound`. `lake comparator --paranoid` (sandboxed) accepts `Solution` against `Challenge`
+under Lean's kernel, `leanchecker-paranoid`, `con-leche` and `con-ron`.
 
-Not done: no git repository, no independent review, and the project is on Lean `v4.33.0-rc1`,
-which is older than the minimum Palomar currently accepts (`v4.35.0-rc2`). It has to be moved to
-a newer Lean and Mathlib before it can be submitted.
+Not done: no independent review. In particular no one other than the tools named below has
+checked that `GEHAt` in `Challenge.lean` says what Claim 2.6 of the paper says.
 
 | Theorem | Statement |
 |---|---|
@@ -50,15 +49,17 @@ a newer Lean and Mathlib before it can be submitted.
 | `src/GEHPrimeGaps/Sieve/AsymptoticsProof.lean` | Theorems 3.5 and 3.6 (ii) from `GEHAt ϑ` |
 | `src/GEHPrimeGaps/Reduction/` | §5.4 (the tensor system), Theorem 3.14 in sieve form, and the final assembly |
 | `BombieriVinogradov/`, `Robin1984/` | copied code: the Siegel–Walfisz theorem for characters. See `VENDORED.md` |
+| `PrimeNumberTheoremAnd/` | copied code: the 82 modules of that library which the Siegel–Walfisz proof uses. See `VENDORED.md` |
 
 `Sieve/SiegelWalfiszProof.lean` derives the same Siegel–Walfisz statement from the
 Bombieri–Vinogradov theorem taken as a hypothesis. It is not used by the final theorems.
 
 ## Dependencies
 
-Mathlib and `AxiomMath/PrimeNumberTheoremAnd`, both pinned in `lake-manifest.json`. The
-Siegel–Walfisz theorem is not in either; its proof is copied into this repository from
-`kimihiro64/bombieri-vinogradov` (Apache-2.0), as described in `VENDORED.md`.
+Mathlib is the only dependency, pinned in `lake-manifest.json`. The Siegel–Walfisz theorem is
+not in Mathlib; its proof is copied into this repository from `kimihiro64/bombieri-vinogradov`,
+together with the modules of `AxiomMath/PrimeNumberTheoremAnd` that it uses (all Apache-2.0), as
+described in `VENDORED.md`.
 
 ## Authorship, AI involvement and review
 
@@ -69,16 +70,28 @@ Siegel–Walfisz theorem is not in either; its proof is copied into this reposit
   of the Siegel–Walfisz proof and the final assembly were done with Claude Code (Claude Fable 5.2).
   The individual analytic files were written or repaired by Claude Sonnet 5.6 subagents working
   from briefs, each checked by a build and an axiom check before being accepted.
-- `BombieriVinogradov/` and `Robin1984/` are the work of Jonas Whidden; see `VENDORED.md`.
-- No human has reviewed the Lean proofs or checked that `GEHAt` matches Claim 2.6 beyond a
-  comparison made during this work.
+- The moves from Lean `v4.33.0-rc1` to `v4.38.0-rc2` (proof repairs, listed for the copied code
+  in `VENDORED.md`) were also made by Claude Sonnet 5.6 subagents and checked the same way.
+- `BombieriVinogradov/` and `Robin1984/` are the work of Jonas Whidden, and
+  `PrimeNumberTheoremAnd/` of the contributors of the Prime Number Theorem And project; see
+  `VENDORED.md`.
+- Checking: a full `lake build`, `#print axioms` for the three theorems, a search for `sorry`,
+  `axiom` and `native_decide`, module-header and line-limit checks across all 781 Lean files, a
+  comparison of the definitions in `Challenge.lean` with those in
+  `src/GEHPrimeGaps/Statement.lean`, and `lake comparator --paranoid`.
+- No human has reviewed the Lean proofs or checked that `GEHAt` matches Claim 2.6. That match was
+  compared only by the tools above during this work.
 
 ## Building
 
 ```sh
 lake exe cache get
 lake build
+lake comparator
 ```
+
+`lake exe cache get` fetches prebuilt Mathlib. The other 780 or so modules are compiled from
+source.
 
 ## License
 

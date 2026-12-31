@@ -1,0 +1,20 @@
+Bounded prime gaps under the generalized Elliott–Halberstam conjecture (Lean 4)
+Copyright (c) 2026 Siddhartha Mahajan
+
+This project is licensed under the Apache License, Version 2.0 (see LICENSE).
+
+It depends on Mathlib and on PrimeNumberTheoremAnd (Apache-2.0,
+https://github.com/AxiomMath/PrimeNumberTheoremAnd).
+
+This product includes software copied from the following Apache-2.0 projects, modified as
+described in VENDORED.md:
+
+  bombieri-vinogradov by Jonas Whidden (https://github.com/kimihiro64/bombieri-vinogradov), commit
+  7a1748306e026825ed6a5555516cc2f28989b2ac: the directory BombieriVinogradov/.
+
+  Robin1984 by Jonas Whidden (https://github.com/kimihiro64/Robin1984), commit
+  bfa72aec0c25c8ee29cefe4449d778ff30412bee: the directory Robin1984/NicolasLandau/.
+
+  PrimeNumberTheoremAnd, fork https://github.com/kimihiro64/PrimeNumberTheoremAnd, commit
+  0f15a38c619298b5cd786d39a84dd4bb8997324c: the files Robin1984/Vendor/RiemannXiDivisorZeros.lean
+  and Robin1984/Vendor/ShiftZeroBound.lean.

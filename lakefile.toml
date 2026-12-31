@@ -1,0 +1,49 @@
+name = "GEHPrimeGaps"
+version = "0.1.0"
+defaultTargets = ["BombieriVinogradov", "Robin1984", "GEHPrimeGaps", "Challenge", "Solution"]
+
+[leanOptions]
+pp.unicode.fun = true
+autoImplicit = false
+relaxedAutoImplicit = false
+maxSynthPendingDepth = 3
+weak.linter.flexible = true
+weak.linter.mathlibStandardSet = true
+weak.linter.style.header = false
+
+[[require]]
+name = "mathlib"
+scope = "leanprover-community"
+rev = "288f16d9a07189233a9bc5e1c143c38d1f3f4d37"
+
+[[require]]
+name = "PrimeNumberTheoremAnd"
+git = "https://github.com/AxiomMath/PrimeNumberTheoremAnd.git"
+rev = "2667e414c38e5a5dc9aa1946f16f13001e5cd3ed"
+
+[[lean_lib]]
+name = "GEHPrimeGaps"
+srcDir = "src"
+roots = ["GEHPrimeGaps"]
+
+# Vendored (Apache-2.0): the Siegel–Walfisz part of kimihiro64/bombieri-vinogradov and the three
+# files of kimihiro64/Robin1984 it uses, converted to the module system. See VENDORED.md.
+[[lean_lib]]
+name = "BombieriVinogradov"
+globs = ["BombieriVinogradov.+"]
+
+[[lean_lib]]
+name = "Robin1984"
+globs = ["Robin1984.+"]
+
+## Comparator begins
+
+[[lean_lib]]
+name = "Challenge"
+roots = ["Challenge"]
+
+[[lean_lib]]
+name = "Solution"
+roots = ["Solution"]
+
+## Comparator ends

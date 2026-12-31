@@ -1,0 +1,16 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "geh_implies_two_primes_in_admissible_three_tuple",
+    "geh_implies_prime_gap_le_6",
+    "geh_implies_nth_prime_gap_le_6"
+  ],
+  "definition_names": [],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ],
+  "enable_nanoda": false
+}
